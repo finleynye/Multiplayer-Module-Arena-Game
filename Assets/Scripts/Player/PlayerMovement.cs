@@ -222,6 +222,41 @@ public class PlayerMovement : NetworkBehaviour
         inputManager.pushReady = false;
     }
 
+    //runs on the server to find who gets pushed, Push only handles our input and animation
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    private void RequestPushRpc()
+    {
+        //check the cooldown on the server as well
+        if (!CanInteract || Time.time < nextServerPushTime)
+            return;
+
+        nextServerPushTime = Time.time + inputManager.pushCooldownTime;
+
+        //use the player's position and direction known by the server
+        Vector3 pushDirection = orientation.forward;
+        Vector3 checkPosition = orientation.position + pushDirection;
+
+        Collider[] hits = Physics.OverlapSphere(checkPosition, pushCheckRadius, pushLayer);
+
+        //a player with multiple colliders should only get pushed once using a hashSet allows us to not have duplicates of pushedPlayers
+        HashSet<PlayerMovement> pushedPlayers = new HashSet<PlayerMovement>();
+
+        foreach (Collider hit in hits)
+        {
+            PlayerMovement target = hit.GetComponentInParent<PlayerMovement>();
+
+            //ignore ourselves and players who cant interact
+            if (target == null || target == this || !target.CanInteract)
+                continue;
+
+            if (!pushedPlayers.Add(target))
+                continue;
+
+            //tell the targets owner to apply the approved force
+            target.ApplyKnockbackRpc(pushDirection * pushForce);
+        }
+    }
+    
     //check who our player touches while diving then ask the server to knock them back
     private void OnCollisionStay(Collision collision)
     {
@@ -264,40 +299,6 @@ public class PlayerMovement : NetworkBehaviour
             target.ApplyKnockbackRpc(serverDiveDirection * pushForce);
     }
     
-    //runs on the server to find who gets pushed, Push only handles our input and animation
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-    private void RequestPushRpc()
-    {
-        //check the cooldown on the server as well
-        if (!CanInteract || Time.time < nextServerPushTime)
-            return;
-
-        nextServerPushTime = Time.time + inputManager.pushCooldownTime;
-
-        //use the player's position and direction known by the server
-        Vector3 pushDirection = orientation.forward;
-        Vector3 checkPosition = orientation.position + pushDirection;
-
-        Collider[] hits = Physics.OverlapSphere(checkPosition, pushCheckRadius, pushLayer);
-
-        //a player with multiple colliders should only get pushed once using a hashSet allows us to not have duplicates of pushedPlayers
-        HashSet<PlayerMovement> pushedPlayers = new HashSet<PlayerMovement>();
-
-        foreach (Collider hit in hits)
-        {
-            PlayerMovement target = hit.GetComponentInParent<PlayerMovement>();
-
-            //ignore ourselves and players who cant interact
-            if (target == null || target == this || !target.CanInteract)
-                continue;
-
-            if (!pushedPlayers.Add(target))
-                continue;
-
-            //tell the targets owner to apply the approved force
-            target.ApplyKnockbackRpc(pushDirection * pushForce);
-        }
-    }
 
     //the server sends this to the targets owner so their client applies the force
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
