@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 2636661023776835044}
   - component: {fileID: 3133010973957053225}
   - component: {fileID: 2446823234641556770}
+  - component: {fileID: 8092094703002065668}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -350,6 +351,66 @@ MonoBehaviour:
   UseRigidBodyForMotion: 0
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!114 &8092094703002065668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6692557021802704307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d2a7c9e0dbc4f13a7495c1845674bef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
+  ShowTopMostFoldoutHeaderGroup: 1
+  movement: {fileID: 4368961937057867038}
+  appearance: {fileID: 2811339751947249467}
+  model: {fileID: 6938162319135141293}
+  capsule: {fileID: 1639486554531652107}
+  classes:
+  - movementSpeed: 5
+    pushForce: 20
+    dashSpeed: 18
+    diveForce: 20
+    jumpForce: 12.5
+    dashDuration: 0.425
+    knockbackMultiplier: 1
+    size: 1
+    scale: {x: 1, y: 1, z: 1}
+  - movementSpeed: 3.25
+    pushForce: 30
+    dashSpeed: 13
+    diveForce: 30
+    jumpForce: 10.5
+    dashDuration: 0.34
+    knockbackMultiplier: 0.55
+    size: 1
+    scale: {x: 1.15, y: 1, z: 1.15}
+  - movementSpeed: 7.5
+    pushForce: 12
+    dashSpeed: 22
+    diveForce: 12
+    jumpForce: 15.5
+    dashDuration: 0.55
+    knockbackMultiplier: 1.35
+    size: 0.8
+    scale: {x: 0.72, y: 0.8, z: 0.72}
+  - movementSpeed: 4.25
+    pushForce: 20
+    dashSpeed: 28
+    diveForce: 22
+    jumpForce: 12.5
+    dashDuration: 0.65
+    knockbackMultiplier: 1
+    size: 1
+    scale: {x: 0.95, y: 1, z: 0.95}
+  normalScale: {x: 0.318805, y: 0.318805, z: 0.318805}
+  normalPosition: {x: 0.017713, y: -1.5, z: -0.0055558}
+  feetPosition: {x: 0, y: -1.5, z: 0}
+  normalRadius: 0.5
+  normalHeight: 2
+  normalCentre: {x: 0, y: 0, z: 0}
 --- !u!1 &7352182746215526482
 GameObject:
   m_ObjectHideFlags: 0
@@ -498,11 +559,13 @@ SkinnedMeshRenderer:
   - {fileID: 2413519890684805380}
   - {fileID: 5664653315357157541}
   - {fileID: 4169528110002141991}
-  m_BlendShapeWeights: []
+  m_BlendShapeWeights:
+  - 0
+  - 0
   m_RootBone: {fileID: 3177605175091301689}
   m_AABB:
     m_Center: {x: -0.0038405657, y: 0.28614974, z: 0.08745319}
-    m_Extent: {x: 3.8740673, y: 2.65715, z: 0.6685257}
+    m_Extent: {x: 3.8740673, y: 2.65715, z: 1.4185257}
   m_DirtyAABB: 0
 --- !u!1001 &2836508311416129027
 PrefabInstance:
@@ -643,6 +706,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4300000, guid: 14aec3554c4fc43d6978df48390f2d6b, type: 2}
     - target: {fileID: -1526964690268444965, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 1.3385258
+      objectReference: {fileID: 0}
+    - target: {fileID: -1526964690268444965, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -654,6 +721,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 47ccc556e60c1af4ca71ee3df78fdbec, type: 2}
+    - target: {fileID: -1526964690268444965, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
+      propertyPath: m_BlendShapeWeights.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
       propertyPath: m_Name
       value: Player Character
@@ -1970,6 +2041,14 @@ MonoBehaviour:
       NameHash: 1756643129
       Synchronize: 1
       ParameterType: 4
+    - name: isReady
+      NameHash: 562230417
+      Synchronize: 1
+      ParameterType: 4
+    - name: inLobby
+      NameHash: 2059089292
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!114 &1355925282191152616
 MonoBehaviour:
@@ -1995,6 +2074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e90b7ac212247f0a8783c4f21d2cbdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAppearance
+  ShowTopMostFoldoutHeaderGroup: 1
   body: {fileID: 940360719781440669}
   hoodie: {fileID: 7947972091095066795}
   shirtBody: {fileID: 4300000, guid: c3c00e933bbcc4a969608780eeb9e9ca, type: 2}

@@ -72,6 +72,9 @@ public class PlayerMovement : NetworkBehaviour
     public Rigidbody rb;
     private NetworkAnimator networkAnimator;
     private RoundManager roundManager;
+    private LobbyManager lobbyManager;
+    private float diveForce;
+    private float knockbackMultiplier = 1f;
     private bool isDead;
     private PlayerState playerState;
 
@@ -89,6 +92,8 @@ public class PlayerMovement : NetworkBehaviour
         //cache the network animator so dash and push are sent to other clients
         networkAnimator = GetComponentInChildren<NetworkAnimator>();
         roundManager = FindFirstObjectByType<RoundManager>();
+        lobbyManager = FindFirstObjectByType<LobbyManager>();
+        diveForce = pushForce;
     }
 
     void FixedUpdate()
@@ -98,7 +103,8 @@ public class PlayerMovement : NetworkBehaviour
             return;
 
 
-        if (roundManager != null && roundManager.ControlsLocked)
+        if ((lobbyManager != null && lobbyManager.ControlsLocked) ||
+            (roundManager != null && roundManager.ControlsLocked))
         {
             //use a standing pose while held at the spawn point
             inputManager.isGrounded = true;
@@ -250,8 +256,8 @@ public class PlayerMovement : NetworkBehaviour
             if (!pushedPlayers.Add(target))
                 continue;
 
-            //tell the targets owner to apply the approved force
-            target.ApplyKnockbackRpc(pushDirection * pushForce);
+            //the server applies the targets class resistance before sending the force
+            target.ApplyKnockbackRpc((pushDirection * pushForce + Vector3.up * pushUpForce) * target.knockbackMultiplier);
         }
     }
     
@@ -290,11 +296,11 @@ public class PlayerMovement : NetworkBehaviour
 
         if (target == null || target == this || !target.CanInteract) return;
 
-        //check they are close enough and use the same force as a push
+        //check they are close enough before applying the class dive force
         if (Vector3.Distance(rb.position, target.rb.position) > pushCheckRadius * 2f) return;
 
         if (serverDiveHits.Add(target))
-            target.ApplyKnockbackRpc(serverDiveDirection * pushForce);
+            target.ApplyKnockbackRpc((serverDiveDirection * diveForce + Vector3.up * pushUpForce) * target.knockbackMultiplier);
     }
     
 
@@ -310,7 +316,34 @@ public class PlayerMovement : NetworkBehaviour
 
         //stop falling first so the hit still lifts us into the air
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, Mathf.Max(0f, rb.linearVelocity.y), rb.linearVelocity.z);
-        rb.AddForce(force + Vector3.up * pushUpForce, ForceMode.Impulse);
+        rb.AddForce(force, ForceMode.Impulse);
+    }
+
+    //the server assigns the lobby position and the owner moves their player
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    public void PlaceInLobbyRpc(Vector3 position, Quaternion rotation)
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.position = position;
+        rb.rotation = rotation;
+    }
+
+    public void SetRoundManager(RoundManager manager)
+    {
+        roundManager = manager;
+    }
+
+    //apply the values from the class confirmed by the server
+    public void SetClassValues(ClassOption option)
+    {
+        movementSpeed = option.movementSpeed;
+        pushForce = option.pushForce;
+        dashImpulseSpeed = option.dashSpeed;
+        diveForce = option.diveForce;
+        jumpForce = option.jumpForce;
+        dashDuration = option.dashDuration;
+        knockbackMultiplier = option.knockbackMultiplier;
     }
 
     public override void OnNetworkSpawn()

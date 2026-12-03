@@ -12,6 +12,12 @@ public class RoundUI : NetworkBehaviour
     private int lastRound = -1;
     private float beginningTime;
 
+    void Awake()
+    {
+        if (gameStateManager == null)
+            gameStateManager = FindFirstObjectByType<GameStateManager>();
+    }
+
     void Update()
     {
         if (roundManager == null || gameStateManager == null) return;

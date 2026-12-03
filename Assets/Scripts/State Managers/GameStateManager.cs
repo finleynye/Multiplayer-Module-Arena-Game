@@ -7,7 +7,8 @@ public enum GameState
     Lobby,
     GameStarted,
     GameOver,
-    Reset
+    Reset,
+    Loading
 }
 
 public class GameStateManager : NetworkBehaviour
@@ -22,6 +23,7 @@ public class GameStateManager : NetworkBehaviour
 
     //let other scripts respond when the game state changes
     public event Action<GameState> StateChanged;
+    public event Action PlayersReady;
 
     //players add themselves when enabled and remove themselves when disabled
     [SerializeField] public List<PlayerState> players = new List<PlayerState>();
@@ -103,8 +105,13 @@ public class GameStateManager : NetworkBehaviour
                 readyCount++;
         }
 
-        if (readyCount >= requiredReadies)
-            GameStarted();
+        if (readyCount >= requiredReadies && readyCount == players.Count)
+        {
+            if (PlayersReady != null)
+                PlayersReady.Invoke();
+            else
+                GameStarted();
+        }
     }
 
     //only the server changes the state, the network callback notifies listeners
@@ -122,6 +129,12 @@ public class GameStateManager : NetworkBehaviour
         ChangeState(GameState.Lobby);
     }
 
+    public void BeginLoading()
+    {
+        if (CurrentGameState == GameState.Lobby)
+            ChangeState(GameState.Loading);
+    }
+
     public void GameStarted()
     {
         //need enough players before the game can start
@@ -130,7 +143,7 @@ public class GameStateManager : NetworkBehaviour
 
         //Debug.Log("Game Starterd");
         //only start the game from the lobby
-        if (CurrentGameState == GameState.Lobby)
+        if (CurrentGameState == GameState.Lobby || CurrentGameState == GameState.Loading)
         {
             ChangeState(GameState.GameStarted);
         }

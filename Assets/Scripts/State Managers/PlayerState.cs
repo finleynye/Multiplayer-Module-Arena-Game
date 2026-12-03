@@ -23,6 +23,16 @@ public class PlayerState : NetworkBehaviour
 
     public bool IsReady => readyState.Value;
 
+    //the server assigns a shared lobby position to each player
+    private NetworkVariable<int> lobbyPosition = new(-1);
+    public int LobbyPosition => lobbyPosition.Value;
+
+    public void AssignLobbyPosition(int position)
+    {
+        if (IsSpawned && IsServer)
+            lobbyPosition.Value = position;
+    }
+
     public event Action<PlayerStatus> StateChanged;
     public event Action<bool> ReadyChanged;
 

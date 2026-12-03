@@ -36,6 +36,7 @@ public class PlayerAppearance : NetworkBehaviour
 
     private GameStateManager gameStateManager;
     private MaterialPropertyBlock colourProperties;
+    private BlortClass bodyBuild;
 
     public HoodieStyle CurrentHoodie => selectedHoodie.Value;
     public Color CurrentColour => hoodieColour.Value;
@@ -86,6 +87,26 @@ public class PlayerAppearance : NetworkBehaviour
         RequestColourRpc(colour);
     }
 
+    public void SetBuild(BlortClass build)
+    {
+        bodyBuild = build;
+        ApplyBuild(body);
+        ApplyBuild(hoodie);
+    }
+
+    private void ApplyBuild(SkinnedMeshRenderer renderer)
+    {
+        if (renderer.sharedMesh == null) return;
+
+        //use the authored body shapes without stretching the whole character
+        int heavy = renderer.sharedMesh.GetBlendShapeIndex("Heavy");
+        int light = renderer.sharedMesh.GetBlendShapeIndex("Light");
+        if (heavy >= 0)
+            renderer.SetBlendShapeWeight(heavy, bodyBuild == BlortClass.Heavy ? 100f : 0f);
+        if (light >= 0)
+            renderer.SetBlendShapeWeight(light, bodyBuild == BlortClass.Light ? 100f : 0f);
+    }
+
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void RequestHoodieRpc(HoodieStyle style)
     {
@@ -128,6 +149,7 @@ public class PlayerAppearance : NetworkBehaviour
         if (hoodieStyle == HoodieStyle.None)
         {
             body.sharedMesh = shirtBody;
+            ApplyBuild(body);
             hoodie.enabled = false;
             return;
         }
@@ -140,12 +162,16 @@ public class PlayerAppearance : NetworkBehaviour
         if (option == null || option.mesh == null)
             return;
 
-        //the original hoodie also uses its hood and hem bones
+        //all hoodies use the shared rig including the hood and hem bones
         body.sharedMesh = hoodedBody;
-        hoodie.bones = hoodieStyle == HoodieStyle.Original ? hoodieBones : body.bones;
+        hoodie.enabled = false;
+        hoodie.sharedMesh = null;
+        hoodie.bones = hoodieBones;
         hoodie.sharedMesh = option.mesh;
         hoodie.sharedMaterials = option.materials;
         hoodie.enabled = true;
+        ApplyBuild(body);
+        ApplyBuild(hoodie);
         ApplyColour();
     }
 
@@ -157,12 +183,16 @@ public class PlayerAppearance : NetworkBehaviour
         if (colourProperties == null)
             colourProperties = new MaterialPropertyBlock();
 
-        //tint each fabric material without changing shared assets or body colour
+        //colour the fabric directly without changing shared assets or body colour
         Material[] materials = hoodie.sharedMaterials;
         for (int i = 0; i < materials.Length; i++)
         {
             colourProperties.Clear();
-            colourProperties.SetColor("_BaseColor", materials[i].GetColor("_BaseColor") * hoodieColour.Value);
+            Color colour = hoodieColour.Value;
+            if (hoodieStyle == HoodieStyle.Original && (i == 1 || i == 3))
+                colour = materials[i].GetColor("_BaseColor");
+
+            colourProperties.SetColor("_BaseColor", colour);
             hoodie.SetPropertyBlock(colourProperties, i);
         }
     }
