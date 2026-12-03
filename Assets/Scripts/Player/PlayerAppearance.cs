@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+using Unity.Netcode;
 
+//current hoodie styles
 public enum HoodieStyle
 {
     None,
@@ -10,6 +12,7 @@ public enum HoodieStyle
     Penguin
 }
 
+//serializable class so many hoodie options can be created
 [Serializable]
 public class HoodieOption
 {
@@ -17,7 +20,7 @@ public class HoodieOption
     public Material[] materials;
 }
 
-public class PlayerAppearance : MonoBehaviour
+public class PlayerAppearance : NetworkBehaviour
 {
     [SerializeField] private SkinnedMeshRenderer body;
     [SerializeField] private SkinnedMeshRenderer hoodie;
@@ -27,20 +30,93 @@ public class PlayerAppearance : MonoBehaviour
     [SerializeField] private HoodieOption[] hoodies;
     [SerializeField] private HoodieStyle hoodieStyle = HoodieStyle.Original;
 
+    //everyone reads the appearance but only the server changes it
+    private NetworkVariable<HoodieStyle> selectedHoodie = new(HoodieStyle.Original, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private NetworkVariable<Color> hoodieColour = new(Color.white, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private GameStateManager gameStateManager;
+    private MaterialPropertyBlock colourProperties;
+
+    public HoodieStyle CurrentHoodie => selectedHoodie.Value;
+    public Color CurrentColour => hoodieColour.Value;
+
     void Awake()
     {
+        gameStateManager = FindFirstObjectByType<GameStateManager>();
         ApplyHoodie();
     }
 
     private void OnValidate()
     {
-        ApplyHoodie();
+        if (!Application.isPlaying)
+            ApplyHoodie();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        if (IsServer)
+            selectedHoodie.Value = hoodieStyle;
+
+        selectedHoodie.OnValueChanged += HandleHoodieChanged;
+        hoodieColour.OnValueChanged += HandleColourChanged;
+
+        //apply the appearance already received when joining
+        HandleHoodieChanged(selectedHoodie.Value, selectedHoodie.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        selectedHoodie.OnValueChanged -= HandleHoodieChanged;
+        hoodieColour.OnValueChanged -= HandleColourChanged;
     }
 
     public void SetHoodie(HoodieStyle style)
     {
-        hoodieStyle = style;
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        RequestHoodieRpc(style);
+    }
+
+    public void SetColour(Color colour)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        RequestColourRpc(colour);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    private void RequestHoodieRpc(HoodieStyle style)
+    {
+        //the server only accepts valid hoodie choices in the lobby
+        if (gameStateManager == null || gameStateManager.CurrentGameState != GameState.Lobby ||
+            style < HoodieStyle.None || style > HoodieStyle.Penguin)
+            return;
+
+        selectedHoodie.Value = style;
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    private void RequestColourRpc(Color colour)
+    {
+        //keep colour changes in the lobby and leave the fabric opaque
+        if (gameStateManager == null || gameStateManager.CurrentGameState != GameState.Lobby ||
+            float.IsNaN(colour.r) || float.IsNaN(colour.g) || float.IsNaN(colour.b))
+            return;
+
+        hoodieColour.Value = new Color(Mathf.Clamp01(colour.r), Mathf.Clamp01(colour.g), Mathf.Clamp01(colour.b), 1f);
+    }
+
+    private void HandleHoodieChanged(HoodieStyle previousStyle, HoodieStyle nextStyle)
+    {
+        hoodieStyle = nextStyle;
         ApplyHoodie();
+    }
+
+    private void HandleColourChanged(Color previousColour, Color nextColour)
+    {
+        ApplyColour();
     }
 
     private void ApplyHoodie()
@@ -70,5 +146,24 @@ public class PlayerAppearance : MonoBehaviour
         hoodie.sharedMesh = option.mesh;
         hoodie.sharedMaterials = option.materials;
         hoodie.enabled = true;
+        ApplyColour();
+    }
+
+    private void ApplyColour()
+    {
+        if (hoodie == null || !hoodie.enabled)
+            return;
+
+        if (colourProperties == null)
+            colourProperties = new MaterialPropertyBlock();
+
+        //tint each fabric material without changing shared assets or body colour
+        Material[] materials = hoodie.sharedMaterials;
+        for (int i = 0; i < materials.Length; i++)
+        {
+            colourProperties.Clear();
+            colourProperties.SetColor("_BaseColor", materials[i].GetColor("_BaseColor") * hoodieColour.Value);
+            hoodie.SetPropertyBlock(colourProperties, i);
+        }
     }
 }

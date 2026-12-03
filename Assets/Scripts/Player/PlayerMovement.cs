@@ -79,9 +79,7 @@ public class PlayerMovement : NetworkBehaviour
     private bool CanInteract =>
         IsSpawned && playerState.Status != PlayerStatus.Eliminated &&
         roundManager != null && !roundManager.ControlsLocked &&
-        (playerState.Status == PlayerStatus.Lobby ||
-        (roundManager.RoundIsActive && roundManager.RoundWinner == null));
-
+        (playerState.Status == PlayerStatus.Lobby || (roundManager.RoundIsActive && roundManager.RoundWinner == null));
 
     void Awake()
     {
@@ -232,7 +230,7 @@ public class PlayerMovement : NetworkBehaviour
 
         nextServerPushTime = Time.time + inputManager.pushCooldownTime;
 
-        //use the player's position and direction known by the server
+        //use the players position and direction known by the server
         Vector3 pushDirection = orientation.forward;
         Vector3 checkPosition = orientation.position + pushDirection;
 
