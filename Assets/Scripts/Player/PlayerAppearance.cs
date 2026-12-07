@@ -101,10 +101,13 @@ public class PlayerAppearance : NetworkBehaviour
         //use the authored body shapes without stretching the whole character
         int heavy = renderer.sharedMesh.GetBlendShapeIndex("Heavy");
         int light = renderer.sharedMesh.GetBlendShapeIndex("Light");
+        int dasher = renderer.sharedMesh.GetBlendShapeIndex("Dasher");
         if (heavy >= 0)
             renderer.SetBlendShapeWeight(heavy, bodyBuild == BlortClass.Heavy ? 100f : 0f);
         if (light >= 0)
             renderer.SetBlendShapeWeight(light, bodyBuild == BlortClass.Light ? 100f : 0f);
+        if (dasher >= 0)
+            renderer.SetBlendShapeWeight(dasher, bodyBuild == BlortClass.Dasher ? 100f : 0f);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
