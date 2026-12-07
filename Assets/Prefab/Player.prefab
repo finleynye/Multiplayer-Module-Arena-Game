@@ -562,6 +562,7 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights:
   - 0
   - 0
+  - 0
   m_RootBone: {fileID: 3177605175091301689}
   m_AABB:
     m_Center: {x: -0.0038405657, y: 0.28614974, z: 0.08745319}
@@ -723,7 +724,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 47ccc556e60c1af4ca71ee3df78fdbec, type: 2}
     - target: {fileID: -1526964690268444965, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
       propertyPath: m_BlendShapeWeights.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90a3cafe107164730997f757a73fe4e3, type: 3}
       propertyPath: m_Name
@@ -2006,17 +2007,10 @@ MonoBehaviour:
   m_Animator: {fileID: 5269033439829939340}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 2
-    OriginatingState: -499022955
-    DestinationState: 995914302
-    TransitionDuration: 0.1
-    TriggerNameHash: 995914302
-    TransitionIndex: 0
-  - IsCrossFadeExit: 0
-    Layer: 3
+    Layer: 1
     OriginatingState: -499022955
     DestinationState: -16205478
-    TransitionDuration: 0.25
+    TransitionDuration: 0.06
     TriggerNameHash: -16205478
     TransitionIndex: 0
   AnimatorParameterEntries:
@@ -2049,6 +2043,42 @@ MonoBehaviour:
       NameHash: 2059089292
       Synchronize: 1
       ParameterType: 4
+    - name: blortClass
+      NameHash: -2065157169
+      Synchronize: 1
+      ParameterType: 1
+    - name: verticalSpeed
+      NameHash: 149818923
+      Synchronize: 1
+      ParameterType: 1
+    - name: isWinner
+      NameHash: -845255980
+      Synchronize: 1
+      ParameterType: 4
+    - name: ShoveStanding
+      NameHash: 1177248742
+      Synchronize: 1
+      ParameterType: 9
+    - name: ShoveFalling
+      NameHash: 1201045157
+      Synchronize: 1
+      ParameterType: 9
+    - name: AirborneHit
+      NameHash: -1860635772
+      Synchronize: 1
+      ParameterType: 9
+    - name: DiveHit
+      NameHash: -446203029
+      Synchronize: 1
+      ParameterType: 9
+    - name: TaserFire
+      NameHash: 183843564
+      Synchronize: 1
+      ParameterType: 9
+    - name: ElectricShock
+      NameHash: 481547794
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!114 &1355925282191152616
 MonoBehaviour:

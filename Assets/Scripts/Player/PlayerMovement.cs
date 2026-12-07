@@ -257,7 +257,7 @@ public class PlayerMovement : NetworkBehaviour
                 continue;
 
             //the server applies the targets class resistance before sending the force
-            target.ApplyKnockbackRpc((pushDirection * pushForce + Vector3.up * pushUpForce) * target.knockbackMultiplier);
+            target.ApplyKnockbackRpc((pushDirection * pushForce + Vector3.up * pushUpForce) * target.knockbackMultiplier, false);
         }
     }
     
@@ -300,16 +300,27 @@ public class PlayerMovement : NetworkBehaviour
         if (Vector3.Distance(rb.position, target.rb.position) > pushCheckRadius * 2f) return;
 
         if (serverDiveHits.Add(target))
-            target.ApplyKnockbackRpc((serverDiveDirection * diveForce + Vector3.up * pushUpForce) * target.knockbackMultiplier);
+            target.ApplyKnockbackRpc((serverDiveDirection * diveForce + Vector3.up * pushUpForce) * target.knockbackMultiplier, true);
     }
     
 
     //the server sends this to the targets owner so their client applies the force
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
-    private void ApplyKnockbackRpc(Vector3 force)
+    private void ApplyKnockbackRpc(Vector3 force, bool diveHit)
     {
         //ignore hits received after elimination or while controls are locked
         if (!CanInteract) return;
+
+        //the owner plays the hit confirmed by the server and netcode shares it
+        string reaction = "ShoveStanding";
+        if (!inputManager.isGrounded)
+            reaction = "AirborneHit";
+        else if (diveHit)
+            reaction = "DiveHit";
+        else if (knockbackMultiplier > 1f)
+            reaction = "ShoveFalling";
+
+        networkAnimator.SetTrigger(reaction);
 
         //leave horizontal velocity alone briefly so the push can move us
         knockbackEndTime = Time.time + knockbackTime;
