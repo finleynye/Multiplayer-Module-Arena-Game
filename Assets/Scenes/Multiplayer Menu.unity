@@ -477,6 +477,56 @@ Transform:
   - {fileID: 1129712420}
   m_Father: {fileID: 1896659266}
   m_LocalEulerAnglesHint: {x: -50.974, y: 120.967, z: 4.038}
+--- !u!21 &85536878
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Height Fog Global
+  m_Shader: {fileID: 4800000, guid: 3a7ef1b66bafb7a448a880ef76d2e6e6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _SURFACE_TYPE_TRANSPARENT
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AddPrecomputedVelocity: 1
+    - _Banner: 1
+    - _FogCameraMode: 0
+    - _HeightFogGlobal: 1
+    - _IsHeightFogShader: 1
+    - _QueueControl: -1
+    - _QueueOffset: 0
+    - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _XRMotionVectorsPass: 1
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1001 &99040600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -986,7 +1036,7 @@ SkinnedMeshRenderer:
   - {fileID: 1934212165}
   - {fileID: 362036653}
   m_BlendShapeWeights:
-  - 0
+  - 100
   - 0
   - 0
   m_RootBone: {fileID: 918860124}
@@ -2323,7 +2373,7 @@ SkinnedMeshRenderer:
   - {fileID: 137986410}
   m_BlendShapeWeights:
   - 0
-  - 0
+  - 100
   - 0
   m_RootBone: {fileID: 1329339388}
   m_AABB:
@@ -2676,7 +2726,7 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights:
   - 0
   - 0
-  - 0
+  - 100
   m_RootBone: {fileID: 534111076}
   m_AABB:
     m_Center: {x: -0.0038405657, y: 0.28614974, z: 0.08745319}
@@ -4989,56 +5039,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1934212165}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!21 &387782666
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Height Fog Global
-  m_Shader: {fileID: 4800000, guid: 3a7ef1b66bafb7a448a880ef76d2e6e6, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _SURFACE_TYPE_TRANSPARENT
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3001
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AddPrecomputedVelocity: 1
-    - _Banner: 1
-    - _FogCameraMode: 0
-    - _HeightFogGlobal: 1
-    - _IsHeightFogShader: 1
-    - _QueueControl: -1
-    - _QueueOffset: 0
-    - _ScreenSpaceReflectionsContributeTransparent: 1
-    - _XRMotionVectorsPass: 1
-    m_Colors: []
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &395522252
 GameObject:
   m_ObjectHideFlags: 0
@@ -5533,7 +5533,7 @@ SkinnedMeshRenderer:
   - {fileID: 1152586194}
   m_BlendShapeWeights:
   - 0
-  - 0
+  - 100
   - 0
   m_RootBone: {fileID: 1329339388}
   m_AABB:
@@ -13128,7 +13128,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 387782666}
+  - {fileID: 85536878}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13993,7 +13993,7 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights:
   - 0
   - 0
-  - 0
+  - 100
   m_RootBone: {fileID: 534111076}
   m_AABB:
     m_Center: {x: -0.0038405657, y: 0.28614974, z: 0.08745319}
@@ -16319,7 +16319,7 @@ SkinnedMeshRenderer:
   - {fileID: 413597314}
   - {fileID: 733900053}
   m_BlendShapeWeights:
-  - 0
+  - 100
   - 0
   - 0
   m_RootBone: {fileID: 918860124}
