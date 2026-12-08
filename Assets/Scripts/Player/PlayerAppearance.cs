@@ -32,7 +32,7 @@ public class PlayerAppearance : NetworkBehaviour
 
     //everyone reads the appearance but only the server changes it
     private NetworkVariable<HoodieStyle> selectedHoodie = new(HoodieStyle.Original, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
-    private NetworkVariable<Color> hoodieColour = new(Color.white, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private NetworkVariable<Color> hoodieColour = new(new Color(0.11207492f, 0.7857769f, 0.81525064f, 1f), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private GameStateManager gameStateManager;
     private MaterialPropertyBlock colourProperties;

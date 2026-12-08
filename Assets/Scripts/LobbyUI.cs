@@ -5,22 +5,22 @@ using Unity.Netcode;
 public class LobbyUI : MonoBehaviour
 {
     [SerializeField] private GameStateManager gameStateManager;
-    [SerializeField] private GameObject connectionPanel;
     [SerializeField] private GameObject selectionPanel;
     [SerializeField] private GameObject changePanel;
+    [SerializeField] private Button readyButton;
     [SerializeField] private Text statusLabel;
     [SerializeField] private Text hoodieLabel;
     [SerializeField] private Text classLabel;
-    [SerializeField] private Text classDescription;
+    [SerializeField] private Text customisationButtonLabel;
     [SerializeField] private Text[] positionLabels;
     [SerializeField] private Slider red;
     [SerializeField] private Slider green;
     [SerializeField] private Slider blue;
-    [SerializeField] private string[] classDescriptions;
 
     private PlayerState playerState;
     private PlayerAppearance appearance;
     private PlayerClass playerClass;
+    private bool customising;
 
     void Awake()
     {
@@ -31,16 +31,24 @@ public class LobbyUI : MonoBehaviour
     void Update()
     {
         NetworkManager manager = NetworkManager.Singleton;
-        bool connected = manager != null && manager.IsListening;
-        connectionPanel.SetActive(!connected);
+        bool connected = manager != null && (manager.IsServer || manager.IsConnectedClient);
         UpdatePositions();
 
         if (!connected)
-            statusLabel.text = "HOST A LOBBY OR JOIN A HOST";
+            statusLabel.text = manager != null && manager.IsListening ? "CONNECTING..." : "NOT CONNECTED - BACK TO RETRY";
         else if (gameStateManager.CurrentGameState == GameState.Loading)
             statusLabel.text = "LOADING CASTLE SCAPE...";
         else
-            statusLabel.text = $"{gameStateManager.players.Count}/4 PLAYERS - READY WHEN YOU ARE";
+        {
+            int readyCount = 0;
+            foreach (PlayerState player in gameStateManager.players)
+                if (player != null && player.IsReady)
+                    readyCount++;
+
+            int playerCount = gameStateManager.players.Count;
+            string ready = playerCount == 0 ? "WAITING" : $"<color=#8FD0A0>{readyCount}/{playerCount}</color> READY";
+            statusLabel.text = $"<color=#D5B474>{playerCount}</color><color=#858E99>/4</color> PLAYERS   <size=24>{ready}</size>";
+        }
 
         //find our player once the server has spawned it
         if (playerState == null && connected && manager.IsClient && manager.LocalClient != null && manager.LocalClient.PlayerObject != null)
@@ -55,10 +63,13 @@ public class LobbyUI : MonoBehaviour
             blue.SetValueWithoutNotify(colour.b);
         }
 
-        //shared readiness decides which panel is shown
+        //only open customisation when requested
         bool inLobby = connected && gameStateManager.CurrentGameState == GameState.Lobby && playerState != null;
-        selectionPanel.SetActive(inLobby && !playerState.IsReady);
-        changePanel.SetActive(inLobby && playerState.IsReady);
+        selectionPanel.SetActive(inLobby && customising);
+        changePanel.SetActive(inLobby);
+        readyButton.gameObject.SetActive(inLobby);
+        readyButton.interactable = inLobby && !playerState.IsReady;
+        customisationButtonLabel.text = customising ? "CLOSE" : "CUSTOMISE";
         if (!inLobby) return;
 
         hoodieLabel.text = appearance.CurrentHoodie.ToString().ToUpper();
@@ -66,14 +77,13 @@ public class LobbyUI : MonoBehaviour
             hoodieLabel.text = "NO HOODIE";
 
         classLabel.text = playerClass.CurrentClass.ToString().ToUpper();
-        classDescription.text = classDescriptions[(int)playerClass.CurrentClass];
     }
 
     private void UpdatePositions()
     {
         //show the server assigned positions and ready states
         for (int i = 0; i < positionLabels.Length; i++)
-            positionLabels[i].text = $"PLAYER {i + 1}\nWAITING";
+            positionLabels[i].text = $"PLAYER {i + 1}\n<size=28>WAITING</size>";
 
         foreach (PlayerState player in gameStateManager.players)
         {
@@ -86,9 +96,9 @@ public class LobbyUI : MonoBehaviour
                 name = "YOU";
 
             if (player.IsReady)
-                positionLabels[position].text = name + "\nREADY";
+                positionLabels[position].text = name + "\n<size=28><color=#8FD0A0>READY</color></size>";
             else
-                positionLabels[position].text = name + "\nCHOOSING";
+                positionLabels[position].text = name + "\n<size=28><color=#D5B474>CHOOSING</color></size>";
         }
     }
 
@@ -113,8 +123,18 @@ public class LobbyUI : MonoBehaviour
             appearance.SetColour(new Color(red.value, green.value, blue.value, 1f));
     }
 
+    public void ToggleCustomisation()
+    {
+        customising = !customising;
+        if (customising)
+            SetReady(false);
+    }
+
     public void SetReady(bool ready)
     {
+        if (ready)
+            customising = false;
+
         if (playerState != null)
             playerState.SetReady(ready);
     }

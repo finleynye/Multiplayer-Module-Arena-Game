@@ -58,7 +58,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - FogDensity: 0.11
+    - FogDensity: 0.055
     - FogNoise: 25.4
     - FogSpeed: 0.01
     - _AddPrecomputedVelocity: 0
@@ -114,7 +114,7 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 0
     m_Colors:
-    - FogColor: {r: 5.59088, g: 5.59088, b: 5.59088, a: 0.07058824}
+    - FogColor: {r: 0.7, g: 0.83, b: 0.94, a: 0.045}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _FogColor: {r: 0.84298223, g: 2.828427, b: 1.5972295, a: 1}

@@ -12,6 +12,9 @@ public class PlayerState : NetworkBehaviour
 {
     public UnityEvent isDead = new UnityEvent();
     [SerializeField] private GameStateManager gameStateManager;
+    [SerializeField] private Transform nameTagPoint;
+
+    public Vector3 NameTagPosition => nameTagPoint.position;
 
     //everyone reads player status but only the server changes it
     private NetworkVariable<PlayerStatus> playerStatus = new(PlayerStatus.Lobby, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
@@ -38,7 +41,7 @@ public class PlayerState : NetworkBehaviour
 
     private void OnEnable()
     {
-        //Spawned player prefabs find the manager in the current scene.
+        //spawned player prefabs find the manager in the current scene
         if (gameStateManager == null)
             gameStateManager = FindFirstObjectByType<GameStateManager>();
 
@@ -49,7 +52,7 @@ public class PlayerState : NetworkBehaviour
 
         gameStateManager.StateChanged += HandleGameStateChanged;
 
-        //events describe future changes; also apply the current state on enable.
+        //events describe future changes; also apply the current state on enable
         HandleGameStateChanged(gameStateManager.CurrentGameState);
 
         //add this player to the manager before they can ready up

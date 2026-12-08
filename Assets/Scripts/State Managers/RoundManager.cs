@@ -43,10 +43,7 @@ public class RoundManager : NetworkBehaviour
 
     public bool OpeningCountdown => phase.Value == RoundPhase.OpeningCountdown;
 
-    public bool RoundIsActive =>
-        phase.Value == RoundPhase.Playing &&
-        gameStateManager != null &&
-        gameStateManager.GameHasStarted;
+    public bool RoundIsActive => phase.Value == RoundPhase.Playing && gameStateManager != null && gameStateManager.GameHasStarted;
 
     public bool ControlsLocked => BetweenRounds || phase.Value == RoundPhase.Finished;
 
@@ -98,8 +95,7 @@ public class RoundManager : NetworkBehaviour
             return;
         }
 
-        if (nextPhase != RoundPhase.OpeningCountdown &&
-            nextPhase != RoundPhase.BetweenRounds)
+        if (nextPhase != RoundPhase.OpeningCountdown && nextPhase != RoundPhase.BetweenRounds)
             return;
 
         //reset presentation for everyone, each owner moves their own player
@@ -144,7 +140,7 @@ public class RoundManager : NetworkBehaviour
     private void BeginCountdown(RoundPhase countdownPhase)
     {
         //set the deadline before telling everyone to prepare
-        countdownEndsAt.Value = NetworkManager.ServerTime.Time + 5d;
+        countdownEndsAt.Value = NetworkManager.ServerTime.Time + 3d;
         phase.Value = countdownPhase;
     }
     void Update()
