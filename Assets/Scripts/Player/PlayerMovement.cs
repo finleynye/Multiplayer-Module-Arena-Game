@@ -92,16 +92,13 @@ public class PlayerMovement : NetworkBehaviour
         Dash();
         combat.Push();
 
-        if (hasDashed && Time.time >= dashEndTime)
-            hasDashed = false;
-
         //dont overwrite horizontal velocity while dashing or being pushed
         if (!hasDashed && !combat.IsKnockedBack)
             rb.linearVelocity = new Vector3(inputManager.moveInput.x * movementSpeed, rb.linearVelocity.y, inputManager.moveInput.y * movementSpeed);
         
 
         //if were allowed to jump and were grounded and the currrent y velocity is 0 then we can jump
-        if (inputManager.jumpReady && inputManager.isGrounded && rb.linearVelocity.y <= 0f)
+        if (!hasDashed && inputManager.jumpReady && inputManager.isGrounded && rb.linearVelocity.y <= 0f)
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             playerAnimation.PlayJumpRpc(groundCheck.position);
@@ -119,6 +116,10 @@ public class PlayerMovement : NetworkBehaviour
     private void Grounded()
     {
         inputManager.isGrounded = Time.time >= nextGroundCheckTime && Physics.CheckSphere(groundCheck.position, groundCheckRadius, ground);
+
+        //keep dive movement locked until we land, even after the hit window ends
+        if (hasDashed && Time.time >= dashEndTime && inputManager.isGrounded && Mathf.Abs(rb.linearVelocity.y) < 0.1f)
+            hasDashed = false;
 
         if (inputManager.isGrounded && Mathf.Abs(rb.linearVelocity.y) < 0.1f && !DiveIsActive && !combat.IsKnockedBack)
             rotationLocked = false;
@@ -147,7 +148,7 @@ public class PlayerMovement : NetworkBehaviour
     private void Dash()
     {
         //don't start a dash while were being pushed
-        if(CanInteract && inputManager.dashReady && Time.time >= nextDashTime && !combat.IsKnockedBack)
+        if(CanInteract && !hasDashed && inputManager.dashReady && Time.time >= nextDashTime && !combat.IsKnockedBack)
         {
             //calculate the dash trajectory and normalize its
             Vector3 dashDirection = Vector3.ProjectOnPlane(orientation.forward, Vector3.up).normalized;

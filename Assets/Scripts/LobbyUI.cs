@@ -20,7 +20,7 @@ public class LobbyUI : MonoBehaviour
     private PlayerState playerState;
     private PlayerAppearance appearance;
     private PlayerClass playerClass;
-    private bool customising;
+    private bool customising = true;
 
     void Awake()
     {
@@ -46,8 +46,8 @@ public class LobbyUI : MonoBehaviour
                     readyCount++;
 
             int playerCount = gameStateManager.players.Count;
-            string ready = playerCount == 0 ? "WAITING" : $"<color=#8FD0A0>{readyCount}/{playerCount}</color> READY";
-            statusLabel.text = $"<color=#D5B474>{playerCount}</color><color=#858E99>/4</color> PLAYERS   <size=24>{ready}</size>";
+            string ready = playerCount == 0 ? "WAITING" : $"<color=#91DEB0>{readyCount}/{playerCount}</color> READY";
+            statusLabel.text = $"<color=#D8C9AB>{playerCount}</color><color=#D0C9BB>/4</color> PLAYERS   <size=24>{ready}</size>";
         }
 
         //find our player once the server has spawned it
@@ -96,9 +96,9 @@ public class LobbyUI : MonoBehaviour
                 name = "YOU";
 
             if (player.IsReady)
-                positionLabels[position].text = name + "\n<size=28><color=#8FD0A0>READY</color></size>";
+                positionLabels[position].text = name + "\n<size=28><color=#91DEB0>READY</color></size>";
             else
-                positionLabels[position].text = name + "\n<size=28><color=#D5B474>CHOOSING</color></size>";
+                positionLabels[position].text = name + "\n<size=28><color=#D8C9AB>CHOOSING</color></size>";
         }
     }
 

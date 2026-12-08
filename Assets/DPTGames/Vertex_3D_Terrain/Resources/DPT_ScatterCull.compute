@@ -1,0 +1,125 @@
+#pragma kernel Cull
+#pragma kernel SelectBlocks
+#pragma kernel CullBlocks
+
+struct Instance
+{
+    float4 objectToSource0, objectToSource1, objectToSource2;
+    float4 sourceToObject0, sourceToObject1, sourceToObject2;
+    float4 sphere;
+    float4 random;
+};
+StructuredBuffer<Instance> _Instances;
+AppendStructuredBuffer<uint> _Near;
+AppendStructuredBuffer<uint> _Far;
+AppendStructuredBuffer<uint> _ShadowNear;
+AppendStructuredBuffer<uint> _ShadowFar;
+float4x4 _SourceToWorld;
+float4 _Planes[6];
+float4 _Camera;
+float4 _Distances;
+float4 _ShadowSettings;
+float _Density, _RadiusScale, _InteractionPadding;
+uint _Count, _HasNear, _HasFar, _Shadows;
+RWStructuredBuffer<float4> _Pushes;
+uint _CalculatePush, _PushStride;
+float4 _RootHeights;
+int _DPT_ScatterInteractorCount;
+float4 _DPT_ScatterInteractors[8], _DPT_ScatterInteractorSettings[8];
+
+float3 InteractionPush(float3 root, float3 up)
+{
+    float3 push = 0;
+    [loop] for (int p = 0; p < min(_DPT_ScatterInteractorCount, 8); p++)
+    {
+        float3 delta = root - _DPT_ScatterInteractors[p].xyz;
+        float vertical = dot(delta, up);
+        float3 lateral = delta - up * vertical;
+        float distance = length(lateral);
+        float radial = saturate(1 - distance / max(_DPT_ScatterInteractors[p].w, 0.01));
+        float elevation = saturate(1 - abs(vertical) / max(_DPT_ScatterInteractorSettings[p].y, 0.01));
+        float influence = radial * radial * (3 - 2 * radial) * elevation * elevation * (3 - 2 * elevation);
+        float3 direction = lateral / max(distance, max(0.01, _DPT_ScatterInteractors[p].w * 0.1));
+        push += direction * influence * saturate(_DPT_ScatterInteractorSettings[p].x);
+    }
+    return push / max(1, length(push));
+}
+
+void CullInstance(uint i)
+{
+    if (i >= _Count) return;
+    Instance instance = _Instances[i];
+    float3 centre = mul(_SourceToWorld, float4(instance.sphere.xyz,1)).xyz;
+    float radius = instance.sphere.w * _RadiusScale + max(0, _InteractionPadding);
+    float distance = max(0, length(centre - _Camera.xyz) - radius);
+    if (distance > _Distances.x) return;
+    float t = _Distances.z <= 0.0001 ? step(_Distances.y, distance) :
+        smoothstep(_Distances.y - _Distances.z * 0.5, _Distances.y + _Distances.z * 0.5, distance);
+    float lodDensity = lerp(1, _Distances.w, t);
+    if (instance.random.x >= saturate(_Density * lodDensity)) return;
+    bool far = _HasFar != 0 && (_HasNear == 0 || instance.random.y < t);
+    bool cameraVisible = true;
+    for (uint p=0;p<6;p++)
+        if (dot(_Planes[p].xyz, centre) + _Planes[p].w < -radius) { cameraVisible = false; break; }
+    bool shadowCaster = _Shadows != 0 && distance <= _ShadowSettings.x && frac(instance.random.y * 91.731 + instance.random.x * 47.127) < _ShadowSettings.y;
+    bool shadowFar = far || (_ShadowSettings.z > 0.5 && _HasFar != 0);
+    if (!cameraVisible && !shadowCaster) return;
+    if (_CalculatePush != 0)
+    {
+        float4x4 objectToSource = float4x4(instance.objectToSource0, instance.objectToSource1, instance.objectToSource2, float4(0, 0, 0, 1));
+        float4x4 instanceToWorld = mul(_SourceToWorld, objectToSource);
+        float3 up = normalize(mul((float3x3)instanceToWorld, float3(0, 1, 0)));
+        bool needNear = (cameraVisible && !far) || (shadowCaster && !shadowFar);
+        bool needFar = (cameraVisible && far) || (shadowCaster && shadowFar);
+        if (_PushStride == 1)
+        {
+            float height = _HasNear != 0 ? _RootHeights.x : _RootHeights.y;
+            _Pushes[i] = float4(InteractionPush(mul(instanceToWorld, float4(0, height, 0, 1)).xyz, up), 0);
+        }
+        else
+        {
+            if (needNear) _Pushes[i * 2] = float4(InteractionPush(mul(instanceToWorld, float4(0, _RootHeights.x, 0, 1)).xyz, up), 0);
+            if (needFar) _Pushes[i * 2 + 1] = float4(InteractionPush(mul(instanceToWorld, float4(0, _RootHeights.y, 0, 1)).xyz, up), 0);
+        }
+    }
+    if (shadowCaster)
+    {
+        if (shadowFar) _ShadowFar.Append(i); else _ShadowNear.Append(i);
+    }
+    if (!cameraVisible) return;
+    if (far) _Far.Append(i); else _Near.Append(i);
+}
+
+StructuredBuffer<float4> _BlockBounds;
+AppendStructuredBuffer<uint> _SelectedBlocks;
+StructuredBuffer<uint> _SelectedBlockIndices;
+uint _BlockCount;
+
+[numthreads(128,1,1)]
+void SelectBlocks(uint3 thread : SV_DispatchThreadID)
+{
+    uint block = thread.x;
+    if (block >= _BlockCount) return;
+    float4 sphere = _BlockBounds[block];
+    float3 centre = mul(_SourceToWorld, float4(sphere.xyz, 1)).xyz;
+    float radius = sphere.w * _RadiusScale + max(0, _InteractionPadding);
+    float distance = max(0, length(centre - _Camera.xyz) - radius);
+    if (distance > _Distances.x) return;
+    bool shadow = _Shadows != 0 && _ShadowSettings.y > 0 && distance <= _ShadowSettings.x;
+    if (!shadow)
+        for (uint p = 0; p < 6; p++)
+            if (dot(_Planes[p].xyz, centre) + _Planes[p].w < -radius) return;
+    _SelectedBlocks.Append(block);
+}
+
+[numthreads(128,1,1)]
+void Cull(uint3 thread : SV_DispatchThreadID)
+{
+    CullInstance(thread.x);
+}
+
+[numthreads(128,1,1)]
+void CullBlocks(uint3 group : SV_GroupID, uint3 thread : SV_GroupThreadID)
+{
+    CullInstance(_SelectedBlockIndices[group.x] * 128 + thread.x);
+}

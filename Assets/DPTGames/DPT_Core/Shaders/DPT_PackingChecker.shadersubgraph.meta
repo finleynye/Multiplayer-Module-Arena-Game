@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: d914bf182b4f380408a40e60d1ecbf7f
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 60072b568d64c40a485e0fc55012dc9f, type: 3}
+  documentationPath: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 387314
+  packageName: 'Stylized Functional Siege Weapons: Ready, Aim, Fire!'
+  packageVersion: 1.0.4
+  assetPath: Assets/DPTGames/DPT_Core/Shaders/DPT_PackingChecker.shadersubgraph
+  uploadId: 981142

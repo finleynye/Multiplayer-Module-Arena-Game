@@ -1,0 +1,2150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1510725dfe34d9a8c53d4e2c7fed8b4, type: 3}
+  m_Name: GroundLibrary_Default
+  m_EditorClassIdentifier: DPT.SurfaceCreator.Editor::DPT.SurfaceCreator.Editor.GroundLibrary
+  terrainBiomes:
+  - name: Stylized Grass
+    id: 0
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.00054458086, g: 0.31030402, b: 0.14868034, a: 1}
+      key1: {r: 0.0011184542, g: 0.3358326, b: 0.16296862, a: 1}
+      key2: {r: 0.005943358, g: 0.35596418, b: 0.17651562, a: 1}
+      key3: {r: 0.026138201, g: 0.39019915, b: 0.20076086, a: 1}
+      key4: {r: 0.059739154, g: 0.4402269, b: 0.23517591, a: 1}
+      key5: {r: 0.088725045, g: 0.48493984, b: 0.2666882, a: 1}
+      key6: {r: 0.11796201, g: 0.5303871, b: 0.29837957, a: 1}
+      key7: {r: 0.15273479, g: 0.58454597, b: 0.33735812, a: 1}
+      ctime0: 0
+      ctime1: 6439
+      ctime2: 12317
+      ctime3: 20902
+      ctime4: 32321
+      ctime5: 42810
+      ctime6: 53391
+      ctime7: 65535
+      atime0: 0
+      atime1: 6439
+      atime2: 12317
+      atime3: 20902
+      atime4: 32321
+      atime5: 42810
+      atime6: 53391
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 55bf3dc159054bf7a13c5018be94dded, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: de04c51c52dfc3948abb7609628bab38, type: 3}
+    normalMap: {fileID: 2800000, guid: 1a394eaf35a74f41b826a68ad351b25b, type: 3}
+    invertHeight: 1
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: efc766e237894a9f9cf9e00af6324748, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0.5
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 0.5
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 1
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.36499998, g: 0.565, b: 0.17, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Snow
+    id: 1
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.6451648, g: 0.88464046, b: 0.9993114, a: 1}
+      key1: {r: 0.7113826, g: 0.9096859, b: 0.9995699, a: 1}
+      key2: {r: 0.72595024, g: 0.914118, b: 0.9995761, a: 1}
+      key3: {r: 0.7446014, g: 0.9203503, b: 0.9994556, a: 1}
+      key4: {r: 0.7670179, g: 0.9276697, b: 0.9994327, a: 1}
+      key5: {r: 0.79122496, g: 0.9356374, b: 0.99968094, a: 1}
+      key6: {r: 0.8096489, g: 0.94133574, b: 0.99965113, a: 1}
+      key7: {r: 0.84925574, g: 0.95401406, b: 0.9998192, a: 1}
+      ctime0: 0
+      ctime1: 14735
+      ctime2: 22116
+      ctime3: 29785
+      ctime4: 38770
+      ctime5: 47986
+      ctime6: 56409
+      ctime7: 65535
+      atime0: 0
+      atime1: 14735
+      atime2: 22116
+      atime3: 29785
+      atime4: 38770
+      atime5: 47986
+      atime6: 56409
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: c439a0bbc4fd4aaeb9277047ac6317db, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 3b666ecbacc8c8f4c94b0bd568480e4c, type: 3}
+    normalMap: {fileID: 2800000, guid: 94c74037f8f44dc7924c86f7f64cee9c, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 0e9163e30dc445a1bb80542e04e02c3e, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 2
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Lava
+    id: 2
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.9984716, g: 0.57455987, b: 0.07071926, a: 1}
+      key1: {r: 0.99845064, g: 0.48993006, b: 0.0050006076, a: 1}
+      key2: {r: 0.9985139, g: 0.43029422, b: 0.003706375, a: 1}
+      key3: {r: 0.76328886, g: 0.38192558, b: 0.06686103, a: 1}
+      key4: {r: 0.5078312, g: 0.2879913, b: 0.12190181, a: 1}
+      key5: {r: 0.33474162, g: 0.24006236, b: 0.1766405, a: 1}
+      key6: {r: 0.25797158, g: 0.21175984, b: 0.18052937, a: 1}
+      key7: {r: 0.25492024, g: 0.25420964, b: 0.25217813, a: 1}
+      ctime0: 0
+      ctime1: 5912
+      ctime2: 10760
+      ctime3: 26048
+      ctime4: 42073
+      ctime5: 54601
+      ctime6: 60467
+      ctime7: 65535
+      atime0: 0
+      atime1: 5912
+      atime2: 10760
+      atime3: 26048
+      atime4: 42073
+      atime5: 54601
+      atime6: 60467
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 9e4cdbe63d5647c8b52bb176cc614643, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 2ad9129f2fe799e44a0cc3be9217711e, type: 3}
+    normalMap: {fileID: 2800000, guid: ff47ef49532646beb8759b75dc62d319, type: 3}
+    invertHeight: 1
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 79500e5074cc4a5cbf92113d341cb4f2, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 2800000, guid: 70d3ff1d941048b99ea389b5fe33723b, type: 3}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 1
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 0
+    antiTilingAmount: 0
+    featureID: -1
+    zoneID: 7
+    enablePulse: 1
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Sand
+    id: 3
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.90064794, g: 0.75397795, b: 0.42192018, a: 1}
+      key1: {r: 0.9099778, g: 0.77308863, b: 0.4579694, a: 1}
+      key2: {r: 0.9207002, g: 0.79519266, b: 0.4999023, a: 1}
+      key3: {r: 0.8850981, g: 0.75843143, b: 0.48544666, a: 1}
+      key4: {r: 0.866819, g: 0.7581192, b: 0.5361508, a: 1}
+      key5: {r: 0.8538076, g: 0.760602, b: 0.5856931, a: 1}
+      key6: {r: 0.8592107, g: 0.7791972, b: 0.63936716, a: 1}
+      key7: {r: 0.86510676, g: 0.79878676, b: 0.6982559, a: 1}
+      ctime0: 0
+      ctime1: 8023
+      ctime2: 16887
+      ctime3: 26320
+      ctime4: 35844
+      ctime5: 45042
+      ctime6: 54960
+      ctime7: 65535
+      atime0: 0
+      atime1: 8023
+      atime2: 16887
+      atime3: 26320
+      atime4: 35844
+      atime5: 45042
+      atime6: 54960
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: b04b9bc74ae2497c9a2aac0ad64991b6, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: efb30fe636bae9e41aea06093e3a92be, type: 3}
+    normalMap: {fileID: 2800000, guid: f855c18431d647a8a52ea4adcf02ac2b, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 19b98347cd1c44e7a83bf26de5a1502c, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 0
+    antiTilingAmount: 0
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Rocks
+    id: 4
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.34368435, g: 0.29727182, b: 0.23781641, a: 1}
+      key1: {r: 0.41190106, g: 0.3572492, b: 0.28015596, a: 1}
+      key2: {r: 0.3941613, g: 0.2565338, b: 0.14543614, a: 1}
+      key3: {r: 0.44127852, g: 0.31759962, b: 0.20392683, a: 1}
+      key4: {r: 0.49328828, g: 0.35275218, b: 0.22153847, a: 1}
+      key5: {r: 0.4103731, g: 0.3544991, b: 0.27776957, a: 1}
+      key6: {r: 0.50971955, g: 0.4366561, b: 0.33393708, a: 1}
+      key7: {r: 0.55178225, g: 0.4085207, b: 0.2653594, a: 1}
+      ctime0: 0
+      ctime1: 7233
+      ctime2: 21114
+      ctime3: 28730
+      ctime4: 36493
+      ctime5: 47184
+      ctime6: 55302
+      ctime7: 65535
+      atime0: 0
+      atime1: 7233
+      atime2: 21114
+      atime3: 28730
+      atime4: 36493
+      atime5: 47184
+      atime6: 55302
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 86493faf55b64144b4d0003a1605f1ec, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: fd90b63188c34e54fa40d38af0e77939, type: 3}
+    normalMap: {fileID: 2800000, guid: e37ae4e617794c558f5692dd824f60a6, type: 3}
+    invertHeight: 1
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: f5d1ce5bb0ab44818ca22cb38b458895, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 0.17
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 1
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Path
+    id: 5
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.4394751, g: 0.34726286, b: 0.21452089, a: 1}
+      key1: {r: 0.43052596, g: 0.54630035, b: 0.27900735, a: 1}
+      key2: {r: 0.48766404, g: 0.52441883, b: 0.30432963, a: 1}
+      key3: {r: 0.5278522, g: 0.46137953, b: 0.3545425, a: 1}
+      key4: {r: 0.5626223, g: 0.50515825, b: 0.40516028, a: 1}
+      key5: {r: 0.57567567, g: 0.56424844, b: 0.38999403, a: 1}
+      key6: {r: 0.60796523, g: 0.5503853, b: 0.44355413, a: 1}
+      key7: {r: 0.6578173, g: 0.6048452, b: 0.49618527, a: 1}
+      ctime0: 0
+      ctime1: 17404
+      ctime2: 24827
+      ctime3: 33913
+      ctime4: 41977
+      ctime5: 49134
+      ctime6: 56407
+      ctime7: 65535
+      atime0: 0
+      atime1: 17404
+      atime2: 24827
+      atime3: 33913
+      atime4: 41977
+      atime5: 49134
+      atime6: 56407
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: b51827e284964351a59bf45cf49e2335, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 49c93160b09dacb47aac86e31343c99e, type: 3}
+    normalMap: {fileID: 2800000, guid: b4af45863a534e629e69aad9bbb5a831, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 6aed714fceb14bae8ae41082cdfe3667, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 0.25
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Stone
+    id: 6
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.52539605, g: 0.50866294, b: 0.49380183, a: 1}
+      key1: {r: 0.4777164, g: 0.4610164, b: 0.44666556, a: 1}
+      key2: {r: 0.45525193, g: 0.44020423, b: 0.4293734, a: 1}
+      key3: {r: 0.43408284, g: 0.41758025, b: 0.4031962, a: 1}
+      key4: {r: 0.41532382, g: 0.40247217, b: 0.39812168, a: 1}
+      key5: {r: 0.3902322, g: 0.37748992, b: 0.37188455, a: 1}
+      key6: {r: 0.3719716, g: 0.35986236, b: 0.35615748, a: 1}
+      key7: {r: 0.3114656, g: 0.29887873, b: 0.28981486, a: 1}
+      ctime0: 0
+      ctime1: 10078
+      ctime2: 19913
+      ctime3: 28714
+      ctime4: 36082
+      ctime5: 44862
+      ctime6: 53557
+      ctime7: 65535
+      atime0: 0
+      atime1: 10078
+      atime2: 19913
+      atime3: 28714
+      atime4: 36082
+      atime5: 44862
+      atime6: 53557
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 6061022b924d4ad59a084705eeed8aee, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 8f235bf71ebbf1047b0d7dd06ba6770b, type: 3}
+    normalMap: {fileID: 2800000, guid: c6f5121d648a410b9b57da0caa229ee5, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 25c8fadc05f343769e96d952f1deec63, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 1
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Mud
+    id: 7
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.49432942, g: 0.3088575, b: 0.20754121, a: 1}
+      key1: {r: 0.50932276, g: 0.34154376, b: 0.23725748, a: 1}
+      key2: {r: 0.5681079, g: 0.3309256, b: 0.19630744, a: 1}
+      key3: {r: 0.5240411, g: 0.37296167, b: 0.26830304, a: 1}
+      key4: {r: 0.57674396, g: 0.36364216, b: 0.23029883, a: 1}
+      key5: {r: 0.5599532, g: 0.4074778, b: 0.284071, a: 1}
+      key6: {r: 0.60999155, g: 0.3935426, b: 0.23753376, a: 1}
+      key7: {r: 0.58729666, g: 0.42761615, b: 0.28433162, a: 1}
+      ctime0: 0
+      ctime1: 27510
+      ctime2: 39141
+      ctime3: 41950
+      ctime4: 47405
+      ctime5: 55507
+      ctime6: 59198
+      ctime7: 65535
+      atime0: 0
+      atime1: 27510
+      atime2: 39141
+      atime3: 41950
+      atime4: 47405
+      atime5: 55507
+      atime6: 59198
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 5aaaf70fa4d0492292403a26d50734d8, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 1c2cbb8a92542ab4a9fd4c2fe751d5ce, type: 3}
+    normalMap: {fileID: 2800000, guid: 8089934c5f3e4cdf8db7c400f01eadbf, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 9f9240892b6b4c59bc75dca005d158fe, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0.54
+    normalStrength: 1
+    roughness: 0.5
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.673
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Tundra
+    id: 8
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.49703878, g: 0.46631512, b: 0.4182732, a: 1}
+      key1: {r: 0.47782582, g: 0.4948627, b: 0.45679763, a: 1}
+      key2: {r: 0.46512464, g: 0.5286006, b: 0.4939236, a: 1}
+      key3: {r: 0.4076213, g: 0.4604141, b: 0.42276937, a: 1}
+      key4: {r: 0.41181365, g: 0.42610198, b: 0.38288587, a: 1}
+      key5: {r: 0.43426982, g: 0.4074094, b: 0.35658374, a: 1}
+      key6: {r: 0.446947, g: 0.394239, b: 0.337435, a: 1}
+      key7: {r: 0.454366, g: 0.37422344, b: 0.31037527, a: 1}
+      ctime0: 0
+      ctime1: 9204
+      ctime2: 18419
+      ctime3: 35354
+      ctime4: 44697
+      ctime5: 52373
+      ctime6: 58459
+      ctime7: 65535
+      atime0: 0
+      atime1: 9204
+      atime2: 18419
+      atime3: 35354
+      atime4: 44697
+      atime5: 52373
+      atime6: 58459
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 1ffe9acab7e948848ca5433b7e433692, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 8aeeae7bdb305ff46829efbe1b2d811d, type: 3}
+    normalMap: {fileID: 2800000, guid: 4f97e139500c42359727af977a3f9a2b, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: ce5f079d35384d20b1e6c7cb5da2fa2a, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 66
+    metallic: 1
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.66
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized GoldVein
+    id: 9
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.85412604, g: 0.7090873, b: 0.27973688, a: 1}
+      key1: {r: 0.7955447, g: 0.6663895, b: 0.12589212, a: 1}
+      key2: {r: 0.6482265, g: 0.53791755, b: 0.20300083, a: 1}
+      key3: {r: 0.4877264, g: 0.41226768, b: 0.20155683, a: 1}
+      key4: {r: 0.44151887, g: 0.38090286, b: 0.28203416, a: 1}
+      key5: {r: 0.2616994, g: 0.2324075, b: 0.21038836, a: 1}
+      key6: {r: 0.41330332, g: 0.36549243, b: 0.34861892, a: 1}
+      key7: {r: 0.5250208, g: 0.4808069, b: 0.465158, a: 1}
+      ctime0: 0
+      ctime1: 8425
+      ctime2: 18958
+      ctime3: 30919
+      ctime4: 39592
+      ctime5: 47689
+      ctime6: 59056
+      ctime7: 65535
+      atime0: 0
+      atime1: 8425
+      atime2: 18958
+      atime3: 30919
+      atime4: 39592
+      atime5: 47689
+      atime6: 59056
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 3561b8881c044552ab24f0743f35262a, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 03b17ee05e215ff479210236c822502d, type: 3}
+    normalMap: {fileID: 2800000, guid: 70c78c25de1d47c18e434ae06995b6ac, type: 3}
+    invertHeight: 1
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 9b38f055860240aca8411fb25f36f59f, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0.59000003
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 0.25
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 0.69
+    textureRotation: 0
+    enableTileRotation: 0
+    antiTilingAmount: 0
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Water
+    id: 10
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.09415867, g: 0.27873823, b: 0.46857598, a: 1}
+      key1: {r: 0.09406971, g: 0.45462862, b: 0.73082507, a: 1}
+      key2: {r: 0.09432537, g: 0.5081008, b: 0.801931, a: 1}
+      key3: {r: 0.092817344, g: 0.6211113, b: 0.91278726, a: 1}
+      key4: {r: 0.08686001, g: 0.73573834, b: 0.98259294, a: 1}
+      key5: {r: 0.12009534, g: 0.97979367, b: 1, a: 1}
+      key6: {r: 0.33359817, g: 0.9564254, b: 0.9981366, a: 1}
+      key7: {r: 0.7148656, g: 1, b: 1, a: 1}
+      ctime0: 0
+      ctime1: 8516
+      ctime2: 15898
+      ctime3: 23038
+      ctime4: 32253
+      ctime5: 39307
+      ctime6: 50098
+      ctime7: 65535
+      atime0: 0
+      atime1: 8516
+      atime2: 15898
+      atime3: 23038
+      atime4: 32253
+      atime5: 39307
+      atime6: 50098
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 9761a12be194430a9c3e0da5646f547f, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 59413d42b482d304d83f5c24321ae4d6, type: 3}
+    normalMap: {fileID: 2800000, guid: 79586f1cd2d5fd54e8fd4ddd210ce0be, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: e5904880ca204abc802f768e292c70d7, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 0.6
+    roughness: 0
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 0
+    antiTilingAmount: 0
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Ice
+    id: 11
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.54068804, g: 0.69919044, b: 0.77704114, a: 1}
+      key1: {r: 0.58188486, g: 0.6925399, b: 0.7752726, a: 1}
+      key2: {r: 0.54056484, g: 0.65393364, b: 0.7762317, a: 1}
+      key3: {r: 0.49405226, g: 0.64960784, b: 0.7740123, a: 1}
+      key4: {r: 0.46365228, g: 0.6617628, b: 0.76804096, a: 1}
+      key5: {r: 0.45114055, g: 0.6514341, b: 0.7824369, a: 1}
+      key6: {r: 0.4078863, g: 0.65745574, b: 0.78147876, a: 1}
+      key7: {r: 0.40253845, g: 0.6746511, b: 0.7737816, a: 1}
+      ctime0: 0
+      ctime1: 10085
+      ctime2: 22747
+      ctime3: 33702
+      ctime4: 42309
+      ctime5: 48896
+      ctime6: 59315
+      ctime7: 65535
+      atime0: 0
+      atime1: 10085
+      atime2: 22747
+      atime3: 33702
+      atime4: 42309
+      atime5: 48896
+      atime6: 59315
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 55efca1d099542a3ac41e2057658ee9b, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 806ac6814e5a88741826dd2d26294be5, type: 3}
+    normalMap: {fileID: 2800000, guid: d6dbad1fcee846f4ac00c43754479714, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: b3574d844327447cb051e2703abae2da, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0.8
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 1
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized SilverVein (Copy)
+    id: 12
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.26361686, g: 0.23103508, b: 0.21148762, a: 1}
+      key1: {r: 0.42744112, g: 0.3812532, b: 0.35885754, a: 1}
+      key2: {r: 0.45387942, g: 0.40889224, b: 0.39349174, a: 1}
+      key3: {r: 0.5803922, g: 0.5254903, b: 0.48235297, a: 1}
+      key4: {r: 0.4274389, g: 0.3607643, b: 0.17535397, a: 1}
+      key5: {r: 0.57961947, g: 0.53754413, b: 0.5145994, a: 1}
+      key6: {r: 0.6698113, g: 0.66781586, b: 0.66033286, a: 1}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 15104
+      ctime2: 20224
+      ctime3: 29982
+      ctime4: 30340
+      ctime5: 36607
+      ctime6: 65535
+      ctime7: 0
+      atime0: 0
+      atime1: 15104
+      atime2: 20224
+      atime3: 29982
+      atime4: 30340
+      atime5: 36607
+      atime6: 65535
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 7
+      m_NumAlphaKeys: 7
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: 3561b8881c044552ab24f0743f35262a, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 18a23bbed26f2ff4db7f0a07f2826250, type: 3}
+    normalMap: {fileID: 2800000, guid: 70c78c25de1d47c18e434ae06995b6ac, type: 3}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: 9b38f055860240aca8411fb25f36f59f, type: 3}
+    packedMapping: 0
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 1
+    normalStrength: 1
+    roughness: 0.6
+    ambientOcclusion: 0.4
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 0
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 1
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stylized Brick Wall
+    id: 13
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.6859542, g: 0.66293114, b: 0.6348291, a: 1}
+      key1: {r: 0.6435107, g: 0.6218414, b: 0.5876447, a: 1}
+      key2: {r: 0.6052269, g: 0.5889071, b: 0.56078345, a: 1}
+      key3: {r: 0.60430807, g: 0.5654972, b: 0.5166868, a: 1}
+      key4: {r: 0.56477815, g: 0.54428416, b: 0.5158634, a: 1}
+      key5: {r: 0.514016, g: 0.49324954, b: 0.4643621, a: 1}
+      key6: {r: 0.4570457, g: 0.4382804, b: 0.412311, a: 1}
+      key7: {r: 0.39941776, g: 0.3779298, b: 0.3544565, a: 1}
+      ctime0: 0
+      ctime1: 9577
+      ctime2: 17507
+      ctime3: 24786
+      ctime4: 31612
+      ctime5: 42345
+      ctime6: 53636
+      ctime7: 65535
+      atime0: 0
+      atime1: 9577
+      atime2: 17507
+      atime3: 24786
+      atime4: 31612
+      atime5: 42345
+      atime6: 53636
+      atime7: 65535
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 8
+      m_NumAlphaKeys: 8
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 2800000, guid: b7e3aaca02edf874ba9a8285f18fda8c, type: 3}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 2800000, guid: 97fbcdf11c187d547b505851250c0363, type: 3}
+    normalMap: {fileID: 2800000, guid: 4c7f916d9f3722e4685c57196bcdb15d, type: 3}
+    invertHeight: 1
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 2800000, guid: f1c65a2ac1c284a4f806ee2c11c62148, type: 3}
+    packedMapping: 4
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 2800000, guid: 3f3b8d006092eac4cbd0c4f35d5fb7f5, type: 3}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 2800000, guid: 904bd8acda8dd444298393065c5059e2, type: 3}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 2
+    roughness: 1
+    ambientOcclusion: 0.845
+    parallaxDepthScale: 0.21
+    tilingScale: 0.295
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 0
+    antiTilingAmount: 0
+    featureID: -1
+    zoneID: 1
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  directBiomes:
+  - name: Grass
+    id: 0
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.12, g: 0.35, b: 0.15, a: 1}
+      key1: {r: 0.285, g: 0.55, b: 0.2, a: 1}
+      key2: {r: 0.45, g: 0.75, b: 0.25, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 32768
+      ctime2: 65535
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 0}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 0}
+    normalMap: {fileID: 0}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 0}
+    packedMapping: 0
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0.85
+    ambientOcclusion: 1
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -9
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.28, g: 0.52, b: 0.18, a: 1}
+    enableBoundaryBlend: 1
+  - name: Stone
+    id: 1
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      key1: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+      key2: {r: 0.7, g: 0.7, b: 0.7, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 32768
+      ctime2: 65535
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 0}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 0}
+    normalMap: {fileID: 0}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 0}
+    packedMapping: 0
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0.8
+    ambientOcclusion: 1
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    enableBoundaryBlend: 1
+  - name: Snow
+    id: 2
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.8497241, g: 0.89266366, b: 0.8962264, a: 1}
+      key1: {r: 0.8497241, g: 0.89266366, b: 0.8962264, a: 1}
+      key2: {r: 0.8497241, g: 0.89266366, b: 0.8962264, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 32768
+      ctime2: 65535
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 0}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 0}
+    normalMap: {fileID: 0}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 0}
+    packedMapping: 0
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0.8
+    ambientOcclusion: 1
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.8497241, g: 0.89266366, b: 0.8962264, a: 1}
+    enableBoundaryBlend: 1
+  - name: Ice
+    id: 3
+    colorRamp:
+      serializedVersion: 2
+      key0: {r: 0.6034621, g: 0.62070256, b: 0.6698113, a: 1}
+      key1: {r: 0.6034621, g: 0.62070256, b: 0.6698113, a: 1}
+      key2: {r: 0.6034621, g: 0.62070256, b: 0.6698113, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 32768
+      ctime2: 65535
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 3
+      m_NumAlphaKeys: 2
+    mergedRampLookup: {fileID: 0}
+    mergedRampSignature: 
+    sourceRGBTexture: {fileID: 0}
+    sourceHeightTexture: {fileID: 0}
+    detailTexture: {fileID: 0}
+    normalMap: {fileID: 0}
+    invertHeight: 0
+    pbrInputMode: 1
+    packedPBRMap: {fileID: 0}
+    packedMapping: 0
+    metallicMap: {fileID: 0}
+    smoothnessMap: {fileID: 0}
+    isRoughnessMap: 1
+    occlusionMap: {fileID: 0}
+    emissiveMaskMap: {fileID: 0}
+    emissiveColor: {r: 1, g: 1, b: 1, a: 1}
+    emissiveIntensity: 0
+    surfacePriority: 0
+    metallic: 0
+    normalStrength: 1
+    roughness: 0
+    ambientOcclusion: 1
+    parallaxDepthScale: 1
+    tilingScale: 1
+    heightContrast: 0.5
+    seamBlendStrength: 1
+    textureRotation: 0
+    enableTileRotation: 1
+    antiTilingAmount: 0.5
+    featureID: -1
+    zoneID: 7
+    enablePulse: 0
+    directBaseColor: {r: 0.6034621, g: 0.62070256, b: 0.6698113, a: 1}
+    enableBoundaryBlend: 1
+  scatterProfile: {fileID: 11400000, guid: 415b4bef268ef44a48f050f875e14f52, type: 2}
+  compileResolution: 0
+  compressionMode: 0
+  generateMipmaps: 1
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd4bf37ee179c8a43afa0a4cfdd24729, type: 3}
+  m_Name: GroundLibrary_Default_Scatter
+  m_EditorClassIdentifier: DPT.VertexTerrain::DPT.VertexTerrain.DPT_ScatterProfile
+  seed: 12345
+  maximumAudioSources: 6
+  cellSize: 8
+  maximumDistance: 100
+  lodDistance: 50
+  lodTransitionDistance: 10
+  farDensity: 0.35
+  fadeLiveScatter: 1
+  liveScatterFadeRange: 0.15
+  windBoundsPadding: 1
+  windFadeStart: 20
+  windFadeEnd: 50
+  maximumInstancesPerTile: 50000
+  maximumCandidatesPerTile: 500000
+  scatterDefinitions:
+  - name: Grass
+    output: 2
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 1
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 1
+      ratePerEmitter: 10
+      offset: {x: 0, y: 0.5, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+      maximumDistance: 100
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 1
+    additionalParticleEffects:
+    - preset: 1
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 0.35
+      ratePerEmitter: 6
+      offset: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+      maximumDistance: 40
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 0
+    sharedParticleLimit: 1000
+    staticScatter: 0
+    legacyBiomeID: 0
+    targetBiomes:
+    - biomeID: 0
+      densityMultiplier: 1
+    density: 10
+    minimumSpacing: 0.05
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.4
+    maximumBiomeWeight: 1
+    maximumSlope: 15
+    scale: {x: 0.3, y: 0.95}
+    alignToNormal: 1
+    surfaceOffset: 0
+    enableWind: 1
+    enablePlayerInteraction: 0
+    interactionBendDistance: 10
+    shadowDistance: 20
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 0
+      shapeSeed: 0
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.2189928, g: 0.38679248, b: 0.09669812, a: 1}
+        key2: {r: 0.11414205, g: 0.5377358, b: 0.23097035, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.1
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 4
+      shapeSeed: 17
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.55, g: 0.78, b: 0.25, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: -1
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 5
+      shapeSeed: 34
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.5660378, g: 0.32749644, b: 0, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 12
+      shapeSeed: 51
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.16, g: 0.28, b: 0.18, a: 1}
+        key1: {r: 0.38, g: 0.5, b: 0.35, a: 1}
+        key2: {r: 0.36, g: 0.14, b: 0.55, a: 0}
+        key3: {r: 0.7, g: 0.43, b: 0.88, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 36044
+        ctime2: 43908
+        ctime3: 65535
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: -1
+        m_NumColorKeys: 4
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+  - name: Flowers
+    output: 0
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 0
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 0.1
+      ratePerEmitter: 1
+      offset: {x: 0, y: 0.5, z: 0}
+      rotation: {x: -90, y: 0, z: 0}
+      maximumDistance: 40
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 0
+    additionalParticleEffects: []
+    sharedParticleLimit: 1000
+    staticScatter: 0
+    legacyBiomeID: 0
+    targetBiomes:
+    - biomeID: 0
+      densityMultiplier: 1
+    density: 1
+    minimumSpacing: 0
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.55
+    maximumBiomeWeight: 1
+    maximumSlope: 13
+    scale: {x: 0.9, y: 1.1}
+    alignToNormal: 1
+    surfaceOffset: 0
+    enableWind: 1
+    enablePlayerInteraction: 0
+    interactionBendDistance: 0.5
+    shadowDistance: 0
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 160
+      builtInPreset: 2
+      shapeSeed: 0
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.0184246, g: 0.9778905, b: 0.047367662, a: 0}
+        key3: {r: 0.02206344, g: 0.70088917, b: 0.29958782, a: 0}
+        key4: {r: 0.056737285, g: 0.2308209, b: 0.7075472, a: 0}
+        key5: {r: 0.84477955, g: 0.8679245, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 14456
+        ctime2: 24287
+        ctime3: 30647
+        ctime4: 62837
+        ctime5: 63800
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 6
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+  - name: Pebbles
+    output: 0
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 0
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 0.1
+      ratePerEmitter: 1
+      offset: {x: 0, y: 0.5, z: 0}
+      rotation: {x: -90, y: 0, z: 0}
+      maximumDistance: 40
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 0
+    additionalParticleEffects: []
+    sharedParticleLimit: 1000
+    staticScatter: 1
+    legacyBiomeID: 5
+    targetBiomes:
+    - biomeID: 5
+      densityMultiplier: 0.19
+    - biomeID: 6
+      densityMultiplier: 0.43
+    - biomeID: 4
+      densityMultiplier: 0.21
+    density: 1.2
+    minimumSpacing: 0
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.533
+    maximumBiomeWeight: 1
+    maximumSlope: 24.1
+    scale: {x: 0.10858205, y: 0.80858207}
+    alignToNormal: 1
+    surfaceOffset: -0.03
+    enableWind: 1
+    enablePlayerInteraction: 0
+    interactionBendDistance: 0.5
+    shadowDistance: 0
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: 65480f429cd81344c8639d335fdb245e, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 1
+      shapeSeed: 0
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.1981132, g: 0.1981132, b: 0.1981132, a: 1}
+        key1: {r: 0.084905684, g: 0.084905684, b: 0.084905684, a: 1}
+        key2: {r: 0.26415092, g: 0.26415092, b: 0.26415092, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32575
+        ctime2: 65150
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 13
+      shapeSeed: 17
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.103773594, g: 0.09961286, b: 0.09545213, a: 1}
+        key1: {r: 0.48, g: 0.45, b: 0.42, a: 1}
+        key2: {r: 0.2735849, g: 0.2672758, b: 0.25938946, a: 0}
+        key3: {r: 0.1509434, g: 0.1509434, b: 0.1509434, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 22937
+        ctime2: 52428
+        ctime3: 65535
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 4
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+  - name: Mushrooms
+    output: 0
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 0
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 0.1
+      ratePerEmitter: 1
+      offset: {x: 0, y: 0.5, z: 0}
+      rotation: {x: -90, y: 0, z: 0}
+      maximumDistance: 40
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 0
+    additionalParticleEffects: []
+    sharedParticleLimit: 1000
+    staticScatter: 0
+    legacyBiomeID: 5
+    targetBiomes:
+    - biomeID: 0
+      densityMultiplier: 1
+    density: 0.5
+    minimumSpacing: 0
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.5
+    maximumBiomeWeight: 1
+    maximumSlope: 18
+    scale: {x: 0.7, y: 1.3}
+    alignToNormal: 1
+    surfaceOffset: -0.01
+    enableWind: 1
+    enablePlayerInteraction: 0
+    interactionBendDistance: 0.5
+    shadowDistance: 0
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: 65480f429cd81344c8639d335fdb245e, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 3
+      shapeSeed: 0
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.8301887, g: 0.05800567, b: 0, a: 0}
+        key3: {r: 0.8584906, g: 0.24365059, b: 0.19032574, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 53006
+        ctime3: 65535
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 4
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.15
+      metallic: 0
+      submesh: 0
+      probability: 1
+      farMesh: {fileID: 0}
+  - name: Crystals
+    output: 2
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 8
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 0
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 1
+      ratePerEmitter: 10
+      offset: {x: 0, y: 0.5, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+      maximumDistance: 40
+      maximumEmitters: 128
+      maximumParticles: 1000
+      previewInEditor: 1
+    additionalParticleEffects: []
+    sharedParticleLimit: 1000
+    staticScatter: 1
+    legacyBiomeID: 5
+    targetBiomes:
+    - biomeID: 2
+      densityMultiplier: 1
+    density: 1
+    minimumSpacing: 0
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.706
+    maximumBiomeWeight: 1
+    maximumSlope: 90
+    scale: {x: 0.3, y: 0.8}
+    alignToNormal: 1
+    surfaceOffset: 0
+    enableWind: 0
+    enablePlayerInteraction: 0
+    interactionBendDistance: 0.5
+    shadowDistance: 0
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 0
+      builtInPreset: 10
+      shapeSeed: 34
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.7075472, g: 0.10978727, b: 0, a: 1}
+        key1: {r: 2.1673555, g: 2.0507326, b: 0.030670071, a: 1}
+        key2: {r: 1, g: 1, b: 1, a: 0}
+        key3: {r: 1, g: 1, b: 1, a: 0}
+        key4: {r: 1, g: 1, b: 1, a: 0}
+        key5: {r: 1, g: 1, b: 1, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 65535
+        ctime2: 65535
+        ctime3: 65535
+        ctime4: 65535
+        ctime5: 65535
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: 0
+        m_NumColorKeys: 2
+        m_NumAlphaKeys: 2
+      emissive: 1
+      roughness: 0.438
+      metallic: 0
+      submesh: 0
+      probability: 0.5
+      farMesh: {fileID: 0}
+  - name: Waterfall Mist
+    output: 1
+    audio:
+      sound:
+        enabled: 0
+        clips: []
+        volume: 0.5
+        pitch: {x: 0.95, y: 1.05}
+        minimumDistance: 1
+        maximumDistance: 25
+      trigger: 0
+      emitterFraction: 0.2
+      maximumSources: 8
+      minimumMovementSpeed: 0.1
+      cooldown: 0.4
+      offset: {x: 0, y: 0, z: 0}
+    particles:
+      preset: 4
+      prefab: {fileID: 0}
+      noiseQuality: 0
+      colorMode: 1
+      color: {r: 1, g: 1, b: 1, a: 1}
+      color2: {r: 1, g: 1, b: 1, a: 1}
+      trigger: 0
+      minimumMovementSpeed: 0.1
+      emitterFraction: 1
+      ratePerEmitter: 6
+      offset: {x: -0.27, y: -0.15, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+      maximumDistance: 279.4
+      maximumEmitters: 500
+      maximumParticles: 2000
+      previewInEditor: 1
+    additionalParticleEffects: []
+    sharedParticleLimit: 1000
+    staticScatter: 0
+    legacyBiomeID: 5
+    targetBiomes:
+    - biomeID: 1
+      densityMultiplier: 2
+    density: 100
+    minimumSpacing: 0
+    patchSize: 0
+    patchCoverage: 0.38
+    minimumBiomeWeight: 0.05
+    maximumBiomeWeight: 1
+    maximumSlope: 55
+    scale: {x: 2.7237031, y: 5}
+    alignToNormal: 1
+    surfaceOffset: 0
+    enableWind: 0
+    enablePlayerInteraction: 0
+    interactionBendDistance: 0.5
+    shadowDistance: 0
+    shadowDensity: 1
+    shadowMesh: 0
+    variants:
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 0
+      shapeSeed: 0
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.55, g: 0.78, b: 0.25, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: -1
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 3
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 4
+      shapeSeed: 11
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.55, g: 0.78, b: 0.25, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: -1
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 2
+      farMesh: {fileID: 0}
+    - meshSource: 0
+      mesh: {fileID: 0}
+      material: {fileID: 2100000, guid: e30799004c318d143a7ca85dd50a15a1, type: 2}
+      builtInGrassShading: 0
+      builtInPebbleStyle: 0
+      normalSmoothingAngle: 180
+      builtInPreset: 5
+      shapeSeed: 29
+      colorMode: 1
+      vertexColor: {r: 1, g: 1, b: 1, a: 1}
+      heightGradient:
+        serializedVersion: 2
+        key0: {r: 0.18, g: 0.3, b: 0.1, a: 1}
+        key1: {r: 0.35, g: 0.58, b: 0.18, a: 1}
+        key2: {r: 0.55, g: 0.78, b: 0.25, a: 0}
+        key3: {r: 0, g: 0, b: 0, a: 0}
+        key4: {r: 0, g: 0, b: 0, a: 0}
+        key5: {r: 0, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
+        ctime0: 0
+        ctime1: 32768
+        ctime2: 65535
+        ctime3: 0
+        ctime4: 0
+        ctime5: 0
+        ctime6: 0
+        ctime7: 0
+        atime0: 0
+        atime1: 65535
+        atime2: 0
+        atime3: 0
+        atime4: 0
+        atime5: 0
+        atime6: 0
+        atime7: 0
+        m_Mode: 0
+        m_ColorSpace: -1
+        m_NumColorKeys: 3
+        m_NumAlphaKeys: 2
+      emissive: 0
+      roughness: 0.2
+      metallic: 0
+      submesh: 0
+      probability: 0.5
+      farMesh: {fileID: 0}
+  serializedVersion: 3

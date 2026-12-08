@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5057a38bd0deaf1499116d5d352d6179
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 60072b568d64c40a485e0fc55012dc9f, type: 3}
+  documentationPath: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 387314
+  packageName: 'Stylized Functional Siege Weapons: Ready, Aim, Fire!'
+  packageVersion: 1.0.4
+  assetPath: Assets/DPTGames/DPT_Core/Shaders/DPT_Stylized_Lighting.shadersubgraph
+  uploadId: 981142

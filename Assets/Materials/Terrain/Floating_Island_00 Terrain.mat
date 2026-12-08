@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Floating_Island_00 Terrain
+  m_Shader: {fileID: 4800000, guid: 0be5f011e45fb4958b2b7b713cebc589, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ground_Detail_Array:
+        m_Texture: {fileID: 18700000, guid: 3a31575b0a104493b840f52aa30b60a1, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ground_Micro_Atlas:
+        m_Texture: {fileID: 2800000, guid: ee7086579fde8404790acfd2f6387324, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientFloor: 0.015
+    - _AmbientStrength: 0.4
+    - _BlendSoftness: 0.65
+    - _Boost: 1
+    - _Brightness_Contrast: 0.5
+    - _Cast_Shadow_Max: 1
+    - _Cast_Shadow_Min: 0
+    - _Color_Patch_Scale: 0.2
+    - _Color_Ramp_Shift: 0.2
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _DPT_SCATTER_WIND: 1
+    - _DPT_ScatterFadeSupport: 1
+    - _DPT_ScatterIndirect: 1
+    - _DPT_ScatterInteractionSupport: 1
+    - _DPT_ScatterWindFadeSupport: 1
+    - _DetailFadeEnd: 65
+    - _DetailFadeStart: 20
+    - _Detail_Tiling_Scale: 1
+    - _Enable_Dynamic_Biomes: 1
+    - _GrassBrightness: 1
+    - _GrassDetailScale: 0.65
+    - _GrassTextureBlend: 0.22
+    - _Height_To_Tip: 0.5
+    - _Light_Normal_Smoothness: 1
+    - _Light_Terminator: 0.6
+    - _MacroVariation: 0.1
+    - _NormalFadeEnd: 30
+    - _NormalFadeStart: 10
+    - _Parallax_Scale: 0.1
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _Rim_Power: 13
+    - _Rim_Strength: 3
+    - _RockNormalStrength: 0.3
+    - _RockTextureBlend: 0.9
+    - _Rotation_Patch_Scale: 3
+    - _STYLIZED_LIGHTING: 1
+    - _ScreenSpaceReflections: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _Shadow_Strength: 1
+    - _Shadow_Terminator: 0.6
+    - _Stylized_Lighting: 1
+    - _SunContrast: 1.5
+    - _SunStrength: 1
+    - _Surface_AO_Strength: 1
+    - _Surface_Emissive_Strength: 5
+    - _Surface_Height: 0.5
+    - _Surface_Metallic_Strength: 1
+    - _Surface_Normal_Strength: 1
+    - _Surface_Smoothness_Strength: 1
+    - _Total_Grounds_Count: 14
+    - _Wind_Strength: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot1: {r: 1, g: 2, b: 1, a: 0}
+    - _Dynamic_Biome_Slot1_Dusting: {r: 0, g: 0, b: 0.35, a: 1}
+    - _Dynamic_Biome_Slot1_Flow: {r: 0.9998477, g: -0.017452609, b: 0.25, a: 2}
+    - _Dynamic_Biome_Slot1_Params: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot1_Scatter: {r: 0.8122522, g: 0.8122522, b: 0.8122522, a: 1}
+    - _Dynamic_Biome_Slot2: {r: 3, g: 328704, b: 1, a: 0}
+    - _Dynamic_Biome_Slot2_Dusting: {r: 1, g: 0, b: 0.35, a: 1}
+    - _Dynamic_Biome_Slot2_Flow: {r: 0, g: 0, b: 0, a: 0}
+    - _Dynamic_Biome_Slot2_Params: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot2_Scatter: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot3: {r: 2, g: 266, b: 1, a: 1}
+    - _Dynamic_Biome_Slot3_Dusting: {r: 11, g: 0, b: 0, a: 1}
+    - _Dynamic_Biome_Slot3_Flow: {r: -1, g: -0.00000008742278, b: 0.27, a: 1}
+    - _Dynamic_Biome_Slot3_Params: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot3_Scatter: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot4: {r: 0, g: 0, b: 1, a: 0}
+    - _Dynamic_Biome_Slot4_Dusting: {r: 0, g: 1, b: 0.35, a: 0}
+    - _Dynamic_Biome_Slot4_Flow: {r: 0, g: 0, b: 0, a: 0}
+    - _Dynamic_Biome_Slot4_Params: {r: 1, g: 1, b: 1, a: 1}
+    - _Dynamic_Biome_Slot4_Scatter: {r: 1, g: 1, b: 1, a: 1}
+    - _GrassColor: {r: 0.43, g: 0.58, b: 0.29, a: 1}
+    - _Rim_Color: {r: 0.20879316, g: 0.30216205, b: 0.6415094, a: 1}
+    - _Shadow_Tint: {r: 0.58552855, g: 0.6785019, b: 0.8113207, a: 1}
+    - _Surface_Fade_Distances: {r: 50, g: 50, b: 50, a: 50}
+    - _Wind_Direction: {r: 0.9396926, g: 0, b: 0.34202012, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,337 @@
+BLORT BASH - THIRD-PARTY CREDITS AND REPORT REFERENCES
+Checked: 8 December 2026
+
+Scope: third-party content present in this Unity project, including imported
+samples and development packages. Presence does not mean it appears in the final
+build. This is a source inventory, not proof of purchase or a replacement for
+licence terms. Keep the original notices with redistributed permitted content.
+Dates below use n.d. when a reliable original publication year is unavailable.
+For report citations, use the author/publisher, title, source URL and access date.
+
+ASSET PACKS
+
+DPTGames (n.d.). Vertex 3D Terrain: Planet, Floating Island & Spline Generator.
+https://assetstore.unity.com/packages/tools/terrain/vertex-3d-terrain-planet-floating-island-spline-generator-403136
+Documentation: https://dptgames.github.io/vertex-terrain/index.html
+Location: Assets/DPTGames/Vertex_3D_Terrain/ and Assets/DPTGames/DPT_Core/
+Content: terrain authoring, island geometry, biome textures, scatter meshes and
+supporting code/shaders. Project adaptations include simplified terrain/scatter
+shaders, grass patches and adjusted materials. These adaptations retain their
+underlying DPTGames provenance.
+Licence: Standard Unity Asset Store EULA (per product page).
+DPT_Core is shared vendor support code. Some imported .meta files retain origin
+labels for DPTGames' Stylized Color Swapper & Material Optimizer and Stylized
+Functional Siege Weapons packs. Those labels identify shared core files; they
+do not establish that the complete named packs are installed or used here.
+Core documentation: https://dptgames.github.io/core/index.html
+
+Hovl Studio (n.d.). Magic Effects FREE, imported version 1.6.
+https://assetstore.unity.com/packages/vfx/particles/spells/magic-effects-free-247933
+Locations: Assets/Effects/Textures/, Assets/Effects/Materials/;
+Assets/Textures/Concrete slab.png and Concrete slab_Normal.png.
+Content: selected particle textures/materials adapted for movement, impacts and
+pickup/taser effects; concrete slab textures reused for arena stone surfaces.
+Evidence: AssetOrigin packageName/productId in the imported .meta files.
+The stone textures belong to this pack, rather than a separate stone pack.
+Licence: Standard Unity Asset Store EULA (per product page).
+
+DreamTeam Mobile (n.d.). Dynamic Vertical Fog, version 1.1.
+https://assetstore.unity.com/packages/vfx/shaders/dynamic-vertical-fog-189939
+Location: Assets/DreamTeamMobile/; associated imported renderer/profile assets
+also appear in Assets/Settings/.
+Content: fog shader graph, materials, documentation and sample scenes.
+Changes: scene-specific fog material settings.
+Licence: Standard Unity Asset Store EULA (per product page).
+
+Render Knight (n.d.). Fantasy Skybox FREE, imported version 1.6.5.
+https://assetstore.unity.com/packages/2d/textures-materials/sky/fantasy-skybox-free-18353
+Publisher: https://render-knight.com/
+Location: Assets/Materials/FS002/.
+Content: FS002 panoramic sky textures and skybox materials, including day,
+sunless day, sunrise, sunset, night, moonless night, rain and snow variants.
+Evidence: AssetOrigin metadata identifies product 18353 and the original pack.
+Licence: Standard Unity Asset Store EULA (per product page).
+
+GAMEBYTE (2021). Stylized Ruins, version 1.0.
+https://assetstore.unity.com/packages/3d/environments/stylized-ruins-191107
+Location: Assets/Models/Stylized Ruins/Stone Column.fbx.
+Content: selected stone column model; not the full ruins environment.
+Licence: Standard Unity Asset Store EULA (per product page).
+
+V&E Games (2026). Silent Trees - Low Poly Pack, version 1.0.
+https://assetstore.unity.com/packages/3d/vegetation/trees/silent-trees-low-poly-pack-399114
+Location: Assets/ThirdParty/Silent_Trees/.
+Content: low-poly deciduous/coniferous tree models, prefabs, foliage textures,
+materials and trunk vertex-colour shader, copied from Platformer-Blort.
+Changes inherited from that project include trunk shader compatibility fixes.
+Original publisher documentation: Assets/ThirdParty/Silent_Trees/README.txt.
+Licence: Standard Unity Asset Store EULA (per product page).
+
+BOXOPHOBIC / Cristian Pop (2026). Atmospheric Height Fog | Optimized Fog for
+Consoles, Mobile and VR.
+https://assetstore.unity.com/packages/vfx/shaders/fullscreen-camera-effects/atmospheric-height-fog-optimized-fog-for-consoles-mobile-and-vr-143825
+Publisher: https://boxophobic.com/
+Location: Assets/BOXOPHOBIC/Atmospheric Height Fog/ and Assets/BOXOPHOBIC/Utils/.
+Content: height/distance fog shaders, animated noise, runtime components and
+supporting editor utilities. Imported from the locally acquired Asset Store
+package with its Universal 6000.0+ pipeline support. Demo content excluded.
+This provides a volumetric-like height fog effect, not true volumetric lighting.
+Licence: Standard Unity Asset Store EULA (per product page).
+Accessed: 8 December 2026.
+
+Shared Asset Store licence reference:
+https://unity.com/legal/as-terms
+A local package or a credit does not itself establish an account's entitlement;
+retain the relevant Asset Store acquisition records separately.
+
+ANIMATIONS
+
+Adobe / Mixamo (n.d.). Mixamo animation library and auto-rigging service.
+https://www.mixamo.com/
+https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html
+Location: Assets/Models/Animations/.
+Confirmed Mixamo-labelled FBX files (embedded exporter/source metadata):
+  Breathing Idle.fbx
+  Falling To Landing.fbx
+  Floating.fbx
+  Flying.fbx
+  Male Dynamic Pose.fbx
+  Running.fbx
+  blort 1.fbx
+  blort.fbx
+These filenames are local names; renamed blort.fbx and blort 1.fbx do not
+establish the original Mixamo clip titles. Exact original titles for those two
+files remain unverified. Their Mixamo provenance is confirmed.
+Credit applies to imported motions/rigging, not ownership of the Blort design.
+Adobe's FAQ permits royalty-free use of animations in personal, commercial and
+non-profit projects, including games; refer to Adobe's current terms for use.
+Blender-exported project animations are not automatically credited to Mixamo:
+exporter metadata alone is insufficient to establish their original authorship.
+
+FONTS AND UI SAMPLE ART
+
+Denise Bentulan / Denne (2011). Baby Doll [font].
+https://www.dafont.com/babydoll.font
+Location: Assets/Fonts/Baby Doll/ (including generated TMP font assets).
+Licence evidence: Assets/Fonts/Baby Doll/readme.txt.
+The bundled notice allows personal use only and directs commercial users to
+contact the designer. No commercial permission has been verified in this audit.
+
+Google Corporation (2010); Red Hat, Inc. (2012). Liberation Sans [font].
+https://github.com/liberationfonts/liberation-fonts
+Location: Assets/TextMesh Pro/Fonts/LiberationSans.ttf and generated TMP assets.
+Licence: SIL Open Font License 1.1.
+Full included notice: Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.
+Reserved font names and original copyright statements are preserved there.
+
+EmojiOne (n.d.). EmojiOne sample emoji artwork supplied with TextMesh Pro.
+https://www.emojione.com/
+Location: Assets/TextMesh Pro/Sprites/EmojiOne.png and related TMP sprite assets.
+Included attribution: Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt.
+The bundled attribution does not identify an artwork version or full licence.
+Exact version-specific redistribution terms remain unverified; do not assume
+that the current website's terms identify this older bundled sample's licence.
+Included here as imported sample content; gameplay use is not established.
+
+AUDIO
+
+Elanor1995 (2023). Winter wind.wav [sound recording]. Freesound, sound 688841.
+https://freesound.org/people/Elanor1995/sounds/688841/
+Project file: Assets/Audio/Menu/Courtyard Wind.mp3 (MP3 preview of the recording).
+Use: menu wind ambience, adjusted playback volume.
+Licence: Creative Commons CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Kenney (2014). RPG Audio [sound pack], metalLatch.ogg.
+https://kenney.nl/assets/rpg-audio
+Project file: Assets/Audio/Menu/Menu Hover.wav, a shortened/edited sound carried
+across from Platformer-Blort (previously called Soft Leather Click).
+Use: UI hover feedback.
+Licence: Creative Commons CC0 1.0 Universal.
+Included licence: Assets/Audio/Menu/Kenney Licence.txt.
+Existing audio-specific credits: Assets/Audio/Menu/Credits.txt.
+
+ENGINE AND SOFTWARE PACKAGES
+
+Unity Technologies (n.d.). Unity Engine 6000.3.16f1 and Unity package ecosystem.
+https://unity.com/
+https://unity.com/legal
+The following inventory includes direct and transitive packages resolved in
+Packages/packages-lock.json, including development-only tools. It is not a list
+of assets visible in a shipped build. Package-specific licences and third-party
+notices are retained with the installed packages; paths below identify the
+current local evidence. Unity built-in engine modules are listed separately.
+
+com.unity.ai.navigation 2.0.12 (direct)
+  AI Navigation
+  Notice: Library/PackageCache/com.unity.ai.navigation@734c2c4c5591/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0.12/index.html
+
+com.unity.burst 1.8.29 (dependency)
+  Burst
+  Notice: Library/PackageCache/com.unity.burst@6bb9aca3ef38/LICENSE.md
+  Notice: Library/PackageCache/com.unity.burst@6bb9aca3ef38/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.burst@1.8.29/index.html
+
+com.unity.cinemachine 3.1.7 (direct)
+  Cinemachine
+  Notice: Library/PackageCache/com.unity.cinemachine@f3f96bcb59af/LICENSE.md
+  Notice: Library/PackageCache/com.unity.cinemachine@f3f96bcb59af/license.txt
+  Notice: Library/PackageCache/com.unity.cinemachine@f3f96bcb59af/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1.7/index.html
+
+com.unity.collab-proxy 2.12.4 (direct)
+  Unity Version Control
+  Notice: Library/PackageCache/com.unity.collab-proxy@0b1559bcd34e/LICENSE.md
+  Notice: Library/PackageCache/com.unity.collab-proxy@0b1559bcd34e/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.collab-proxy@2.12.4/index.html
+
+com.unity.collections 2.6.6 (dependency)
+  Collections
+  Notice: Library/PackageCache/com.unity.collections@9796e5ee0d9e/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.collections@2.6.6/index.html
+
+com.unity.ext.nunit 2.0.5 (dependency)
+  Custom NUnit
+  Notice: Library/PackageCache/com.unity.ext.nunit@d8c07649098d/LICENSE.md
+  Notice: Library/PackageCache/com.unity.ext.nunit@d8c07649098d/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.ext.nunit@2.0.5/index.html
+
+com.unity.ide.rider 3.0.40 (direct)
+  JetBrains Rider Editor
+  Notice: Library/PackageCache/com.unity.ide.rider@e4950c6d131b/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.ide.rider@3.0.40/index.html
+
+com.unity.ide.visualstudio 2.0.26 (direct)
+  Visual Studio Editor
+  Notice: Library/PackageCache/com.unity.ide.visualstudio@a99d56dec63f/LICENSE.md
+  Notice: Library/PackageCache/com.unity.ide.visualstudio@a99d56dec63f/ThirdPartyNotices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.ide.visualstudio@2.0.26/index.html
+
+com.unity.inputsystem 1.19.0 (direct)
+  Input System
+  Notice: Library/PackageCache/com.unity.inputsystem@21a28c3a6c83/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19.0/index.html
+
+com.unity.mathematics 1.3.3 (dependency)
+  Mathematics
+  Notice: Library/PackageCache/com.unity.mathematics@19a9377c4ffa/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.mathematics@1.3.3/index.html
+
+com.unity.multiplayer.center 1.0.1 (direct)
+  Multiplayer Center
+  Notice: Library/PackageCache/com.unity.multiplayer.center@f01f4ba8d00a/LICENSE.md
+  Notice: Library/PackageCache/com.unity.multiplayer.center@f01f4ba8d00a/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.multiplayer.center@1.0.1/index.html
+
+com.unity.multiplayer.tools 2.2.12 (direct)
+  Multiplayer Tools
+  Notice: Library/PackageCache/com.unity.multiplayer.tools@ab0f93c2f1f1/LICENSE.md
+  Notice: Library/PackageCache/com.unity.multiplayer.tools@ab0f93c2f1f1/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.multiplayer.tools@2.2.12/index.html
+
+com.unity.netcode.gameobjects 2.13.3 (direct)
+  Netcode for GameObjects
+  Notice: Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.13.3/index.html
+
+com.unity.nuget.mono-cecil 1.11.6 (dependency)
+  Mono Cecil
+  Notice: Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/LICENSE.md
+  Notice: Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.nuget.mono-cecil@1.11.6/index.html
+
+com.unity.nuget.newtonsoft-json 3.2.2 (dependency)
+  Newtonsoft Json
+  Notice: Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/LICENSE.md
+  Notice: Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.nuget.newtonsoft-json@3.2.2/index.html
+
+com.unity.profiling.core 1.0.3 (dependency)
+  Unity Profiling Core API
+  Notice: Library/PackageCache/com.unity.profiling.core@8a49f7027d06/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.profiling.core@1.0.3/index.html
+
+com.unity.render-pipelines.core 17.3.0 (dependency)
+  Scriptable Render Pipeline Core
+  Notice: Library/PackageCache/com.unity.render-pipelines.core@648b47f96bf1/LICENSE.md
+  Notice: Library/PackageCache/com.unity.render-pipelines.core@648b47f96bf1/THIRD PARTY NOTICES.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.render-pipelines.core@17.3.0/index.html
+
+com.unity.render-pipelines.universal 17.3.0 (direct)
+  Universal Render Pipeline
+  Notice: Library/PackageCache/com.unity.render-pipelines.universal@97f77d4dda9a/LICENSE.md
+  Notice: Library/PackageCache/com.unity.render-pipelines.universal@97f77d4dda9a/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3.0/index.html
+
+com.unity.render-pipelines.universal-config 17.0.3 (dependency)
+  Universal Render Pipeline Config
+  Notice: Library/PackageCache/com.unity.render-pipelines.universal-config@8dc1aab4af1d/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal-config@17.0.3/index.html
+
+com.unity.searcher 4.9.4 (dependency)
+  Searcher
+  Notice: Library/PackageCache/com.unity.searcher@d45a78918735/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.searcher@4.9.4/index.html
+
+com.unity.settings-manager 2.1.1 (dependency)
+  Settings Manager
+  Notice: Library/PackageCache/com.unity.settings-manager@0b8638c5ce86/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.settings-manager@2.1.1/index.html
+
+com.unity.shadergraph 17.3.0 (dependency)
+  Shader Graph
+  Notice: Library/PackageCache/com.unity.shadergraph@138213decc3c/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.shadergraph@17.3.0/index.html
+
+com.unity.splines 2.8.4 (dependency)
+  Splines
+  Notice: Library/PackageCache/com.unity.splines@9b00833aca09/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.splines@2.8.4/index.html
+
+com.unity.test-framework 1.6.0 (direct)
+  Test Framework
+  Notice: Library/PackageCache/com.unity.test-framework@aebcb98460c6/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.test-framework@1.6.0/index.html
+
+com.unity.test-framework.performance 3.4.0 (dependency)
+  Performance testing API
+  Notice: Library/PackageCache/com.unity.test-framework.performance@aa81a99c4a75/LICENSE.md
+  Notice: Library/PackageCache/com.unity.test-framework.performance@aa81a99c4a75/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.test-framework.performance@3.4.0/index.html
+
+com.unity.timeline 1.8.12 (direct)
+  Timeline
+  Notice: Library/PackageCache/com.unity.timeline@8cd8509afae5/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.timeline@1.8.12/index.html
+
+com.unity.transport 2.7.3 (dependency)
+  Unity Transport
+  Notice: Library/PackageCache/com.unity.transport@56cfdfbf9d44/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.transport@2.7.3/index.html
+
+com.unity.ugui 2.0.0 (direct)
+  uGUI
+  Notice: Library/PackageCache/com.unity.ugui@23e8d17bfaf9/LICENSE.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.ugui@2.0.0/index.html
+
+com.unity.visualscripting 1.9.11 (direct)
+  Visual Scripting
+  Notice: Library/PackageCache/com.unity.visualscripting@8bed5ad90189/LICENSE.md
+  Notice: Library/PackageCache/com.unity.visualscripting@8bed5ad90189/Third Party Notices.md
+  Documentation: https://docs.unity3d.com/Packages/com.unity.visualscripting@1.9.11/index.html
+
+Built-in Unity engine modules:
+accessibility 1.0.0, adaptiveperformance 1.0.0, ai 1.0.0, androidjni 1.0.0, animation 1.0.0, assetbundle 1.0.0, audio 1.0.0, cloth 1.0.0, director 1.0.0, hierarchycore 1.0.0, imageconversion 1.0.0, imgui 1.0.0, jsonserialize 1.0.0, particlesystem 1.0.0, physics 1.0.0, physics2d 1.0.0, screencapture 1.0.0, subsystems 1.0.0, terrain 1.0.0, terrainphysics 1.0.0, tilemap 1.0.0, ui 1.0.0, uielements 1.0.0, umbra 1.0.0, unityanalytics 1.0.0, unitywebrequest 1.0.0, unitywebrequestassetbundle 1.0.0, unitywebrequestaudio 1.0.0, unitywebrequesttexture 1.0.0, unitywebrequestwww 1.0.0, vectorgraphics 1.0.0, vehicles 1.0.0, video 1.0.0, vr 1.0.0, wind 1.0.0, xr 1.0.0.
+
+ATTRIBUTION LIMITS
+
+This inventory distinguishes verified imported sources from uncertain licence
+or original-title details above. It does not label user-created Blort models,
+clothing, castle geometry, custom scripts or authored animations as third-party
+merely because they were made in Blender or Unity. No purchase history or
+commercial font permission was inferred from files being present on disk.
+
+Suggested report reference format:
+Author/Publisher (year or n.d.) Title [asset type]. Available at: source URL
+(Accessed: 8 December 2026). Describe project modifications separately.

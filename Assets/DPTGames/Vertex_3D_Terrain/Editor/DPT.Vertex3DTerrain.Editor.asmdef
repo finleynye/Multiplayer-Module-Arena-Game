@@ -1,0 +1,20 @@
+{
+    "name": "DPT.Vertex3DTerrain.Editor",
+    "rootNamespace": "DPT.Vertex3DTerrain.Editor",
+    "references": [
+        "GUID:314cfca5523b1b142bc9266baea0185f",
+        "GUID:8ff95435a28e328429b83c0adeda2de9",
+        "GUID:23a969249bb7431bbd8176c59947b723"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

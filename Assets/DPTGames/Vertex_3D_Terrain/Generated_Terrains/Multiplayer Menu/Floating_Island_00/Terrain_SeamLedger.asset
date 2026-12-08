@@ -1,0 +1,176 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e93336ad82504a818a9f0fea1d5e65be, type: 3}
+  m_Name: Terrain_SeamLedger
+  m_EditorClassIdentifier: DPT.Vertex3DTerrain.Editor::DPT.Vertex3DTerrain.Editor.DPT_SeamLedgerAsset
+  seams:
+  - tileAName: Floating_Island_00
+    tileBName: Floating_Island_02
+    isXSeam: 0
+    seamCoordinateWorld: 18.22
+    nodes: []
+    featureNodes:
+    - localPosA: {x: -7.8593197, y: -2.64896, z: 57.006393}
+      localPosB: {x: -21.768557, y: -6.59126, z: -30.160482}
+      arcLength: 0
+      vertIndicesA: 5a030000
+      vertIndicesB: 0300000002000000
+    - localPosA: {x: -8.095395, y: -1.7532611, z: 55.327312}
+      localPosB: {x: -22.451372, y: -4.000574, z: -35.016987}
+      arcLength: 0
+      vertIndicesA: b60400005b030000
+      vertIndicesB: 6b03000006000000
+    - localPosA: {x: -7.6414595, y: -1.07718, z: 53.09914}
+      localPosB: {x: -21.138426, y: -2.0451028, z: -41.46167}
+      arcLength: 0
+      vertIndicesA: 5c030000
+      vertIndicesB: 10000000
+    - localPosA: {x: -6.60188, y: -0.4617299, z: 52.536507}
+      localPosB: {x: -18.131584, y: -0.26499823, z: -43.089016}
+      arcLength: 0
+      vertIndicesA: 5d030000
+      vertIndicesB: 11000000
+    - localPosA: {x: -5.5299206, y: 0.018882532, z: 50.860706}
+      localPosB: {x: -15.03109, y: 1.1251069, z: -47.936035}
+      arcLength: 0
+      vertIndicesA: 5e030000
+      vertIndicesB: 14000000
+    - localPosA: {x: -3.935625, y: 0.16955495, z: 52.38975}
+      localPosB: {x: -10.419809, y: 1.5609062, z: -43.513474}
+      arcLength: 0
+      vertIndicesA: 5f030000
+      vertIndicesB: 15000000
+    - localPosA: {x: -2.8042755, y: 0.304873, z: 50.87056}
+      localPosB: {x: -7.147537, y: 1.9522948, z: -47.90753}
+      arcLength: 0
+      vertIndicesA: 60030000
+      vertIndicesB: 18000000
+    - localPosA: {x: -1.2776291, y: 0.19171295, z: 52.314777}
+      localPosB: {x: -2.7319233, y: 1.6249951, z: -43.730335}
+      arcLength: 0
+      vertIndicesA: 61030000
+      vertIndicesB: 19000000
+    - localPosA: {x: -0.13581848, y: 0.25439864, z: 50.674088}
+      localPosB: {x: 0.5706065, y: 1.8063048, z: -48.475796}
+      arcLength: 0
+      vertIndicesA: 62030000
+      vertIndicesB: 1c000000
+    - localPosA: {x: 1.4091077, y: 0.15269406, z: 51.833813}
+      localPosB: {x: 5.0390925, y: 1.5121384, z: -45.121456}
+      arcLength: 0
+      vertIndicesA: 63030000
+      vertIndicesB: 1d000000
+    - localPosA: {x: 2.7137918, y: 0.12745403, z: 51.366165}
+      localPosB: {x: 8.812711, y: 1.4391351, z: -46.474068}
+      arcLength: 0
+      vertIndicesA: 64030000
+      vertIndicesB: 20000000
+    - localPosA: {x: 4.037136, y: -0.03528205, z: 52.418236}
+      localPosB: {x: 12.640303, y: 0.9684434, z: -43.431087}
+      arcLength: 0
+      vertIndicesA: 65030000
+      vertIndicesB: 21000000
+    - localPosA: {x: 5.3327656, y: -0.35618982, z: 52.761528}
+      localPosB: {x: 16.387732, y: 0.040261913, z: -42.43817}
+      arcLength: 0
+      vertIndicesA: 66030000
+      vertIndicesB: 24000000
+    - localPosA: {x: 6.471867, y: -1.1310171, z: 54.89262}
+      localPosB: {x: 19.682426, y: -2.200819, z: -36.27428}
+      arcLength: 0
+      vertIndicesA: d204000067030000
+      vertIndicesB: 2500000007000000
+    - localPosA: {x: 7.064121, y: -2.267371, z: 55.80236}
+      localPosB: {x: 21.395437, y: -5.4875655, z: -33.64298}
+      arcLength: 0
+      vertIndicesA: 68030000
+      vertIndicesB: 08000000
+    - localPosA: {x: 6.9695153, y: -3.2643611, z: 55.485813}
+      localPosB: {x: 21.121805, y: -8.3712225, z: -34.558544}
+      arcLength: 0
+      vertIndicesA: 69030000
+      vertIndicesB: 6f020000
+    - localPosA: {x: 6.649891, y: -4.3354025, z: 55.735134}
+      localPosB: {x: 20.197336, y: -11.469062, z: -33.83742}
+      arcLength: 0
+      vertIndicesA: 6a030000
+      vertIndicesB: 6f03000073020000
+    - localPosA: {x: 5.8444166, y: -5.3455267, z: 57.72435}
+      localPosB: {x: 17.867613, y: -14.390706, z: -28.083889}
+      arcLength: 0
+      vertIndicesA: d40400006b030000
+      vertIndicesB: 7103000076020000
+    - localPosA: {x: 4.799895, y: -5.5559187, z: 56.930073}
+      localPosB: {x: 14.846477, y: -14.999236, z: -30.381222}
+      arcLength: 0
+      vertIndicesA: 6c030000
+      vertIndicesB: 77020000
+    - localPosA: {x: 3.4861808, y: -5.6308737, z: 57.63617}
+      localPosB: {x: 11.04674, y: -15.216033, z: -28.338942}
+      arcLength: 0
+      vertIndicesA: 6d030000
+      vertIndicesB: 78020000
+    - localPosA: {x: 2.4085193, y: -5.6234264, z: 57.424614}
+      localPosB: {x: 7.929753, y: -15.194493, z: -28.950838}
+      arcLength: 0
+      vertIndicesA: 6e030000
+      vertIndicesB: 7303000079020000
+    - localPosA: {x: 1.3307106, y: -5.644476, z: 57.383564}
+      localPosB: {x: 4.81234, y: -15.255376, z: -29.069569}
+      arcLength: 0
+      vertIndicesA: 6f030000
+      vertIndicesB: 7a020000
+    - localPosA: {x: 0.26534116, y: -5.617623, z: 57.35925}
+      localPosB: {x: 1.7309054, y: -15.177708, z: -29.139889}
+      arcLength: 0
+      vertIndicesA: 70030000
+      vertIndicesB: 7b020000
+    - localPosA: {x: -0.8445004, y: -5.5559826, z: 57.53824}
+      localPosB: {x: -1.4791583, y: -14.999421, z: -28.62219}
+      arcLength: 0
+      vertIndicesA: 71030000
+      vertIndicesB: 7c020000
+    - localPosA: {x: -1.8993943, y: -5.5687237, z: 57.866184}
+      localPosB: {x: -4.5302935, y: -15.036273, z: -27.67365}
+      arcLength: 0
+      vertIndicesA: 72030000
+      vertIndicesB: 7d020000
+    - localPosA: {x: -2.9236052, y: -5.58137, z: 58.167095}
+      localPosB: {x: -7.492682, y: -15.07285, z: -26.803312}
+      arcLength: 0
+      vertIndicesA: 73030000
+      vertIndicesB: 7e020000
+    - localPosA: {x: -3.8971426, y: -5.6442857, z: 58.609207}
+      localPosB: {x: -10.308505, y: -15.254827, z: -25.524563}
+      arcLength: 0
+      vertIndicesA: 74030000
+      vertIndicesB: 7f020000
+    - localPosA: {x: -4.9301825, y: -5.60548, z: 59.026775}
+      localPosB: {x: -13.29643, y: -15.142587, z: -24.316807}
+      arcLength: 0
+      vertIndicesA: 75030000
+      vertIndicesB: 80020000
+    - localPosA: {x: -6.041414, y: -5.535693, z: 59.59357}
+      localPosB: {x: -16.510513, y: -14.940737, z: -22.677423}
+      arcLength: 0
+      vertIndicesA: b804000076030000
+      vertIndicesB: 81020000
+    - localPosA: {x: -6.2571177, y: -4.5374203, z: 59.465946}
+      localPosB: {x: -17.134407, y: -12.0533695, z: -23.046562}
+      arcLength: 0
+      vertIndicesA: 77030000
+      vertIndicesB: 74020000
+    - localPosA: {x: -6.471186, y: -3.534036, z: 59.32759}
+      localPosB: {x: -17.75357, y: -9.15122, z: -23.446733}
+      arcLength: 0
+      vertIndicesA: 78030000
+      vertIndicesB: 6d03000070020000

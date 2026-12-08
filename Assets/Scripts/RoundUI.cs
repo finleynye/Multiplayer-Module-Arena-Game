@@ -104,7 +104,7 @@ public class RoundUI : NetworkBehaviour
             RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)tag.parent, screenPoint, null, out Vector2 position);
             tag.anchoredPosition = position;
             playerLabels[i].text = player.IsOwner ? $"YOU (P{i + 1})" : $"PLAYER {i + 1}";
-            playerLabels[i].color = player.IsOwner ? new Color(0.84f, 0.71f, 0.45f) : Color.white;
+            playerLabels[i].color = player.IsOwner ? new Color(0.847f, 0.788f, 0.671f) : new Color(0.953f, 0.925f, 0.875f);
         }
     }
 }

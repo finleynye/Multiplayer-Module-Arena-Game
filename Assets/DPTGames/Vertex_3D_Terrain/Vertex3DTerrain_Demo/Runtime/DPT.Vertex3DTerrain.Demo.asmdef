@@ -1,0 +1,17 @@
+{
+    "name": "DPT.Vertex3DTerrain.Demo",
+    "rootNamespace": "DPT.Vertex3DTerrain.Demo",
+    "references": [
+        "Unity.InputSystem",
+        "DPT.Vertex3DTerrain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
