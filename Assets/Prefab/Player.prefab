@@ -39653,7 +39653,7 @@ MonoBehaviour:
   inputManager: {fileID: 2636661023776835044}
   movementSpeed: 5
   orientation: {fileID: 4668746771274499858}
-  turnSpeed: 720
+  turnSpeed: 810
   dashImpulseSpeed: 18
   dashUpImpulse: 8
   hasDashed: 0
@@ -39699,7 +39699,7 @@ MonoBehaviour:
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveInput: {x: 0, y: 0}
   isGrounded: 0
-  jumpReady: 0
+  jumpBufferEnd: 0
   dashCooldownTime: 1.2
   dashReady: 0
   pushCooldownTime: 0.6
@@ -39957,11 +39957,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 08bfc1a8db0374920bb8f4fa4eb8a661, type: 2}
-  - {fileID: 2100000, guid: f0517c772ad6b42d39d434d23019aaee, type: 2}
-  - {fileID: 2100000, guid: ecac08adfa4c44fd88c6b542f21c18a9, type: 2}
-  - {fileID: 2100000, guid: 1dbb4d1761ce944618566a99240a1020, type: 2}
-  - {fileID: 2100000, guid: de091f286f7bf418bb4c2165f93c3ef7, type: 2}
+  - {fileID: 2100000, guid: 80b10e17e6d7003a4f75396494b6907d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -39988,7 +39984,7 @@ SkinnedMeshRenderer:
   m_Quality: 4
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 9c3235ca7740344dabcb2991ad1c9498, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 850977b6d9caf1de609451adbffb8af8, type: 2}
   m_Bones:
   - {fileID: 3177605175091301689}
   - {fileID: 4920072961277670469}
@@ -41785,50 +41781,10 @@ MonoBehaviour:
   hoodie: {fileID: 7947972091095066795}
   shirtBody: {fileID: 4300000, guid: c3c00e933bbcc4a969608780eeb9e9ca, type: 2}
   hoodedBody: {fileID: 4300000, guid: 14aec3554c4fc43d6978df48390f2d6b, type: 2}
-  hoodieBones:
-  - {fileID: 3177605175091301689}
-  - {fileID: 4920072961277670469}
-  - {fileID: 5068165811593022130}
-  - {fileID: 8605352728326400578}
-  - {fileID: 7122195162760862249}
-  - {fileID: 1629334173730814470}
-  - {fileID: 432161383889679323}
-  - {fileID: 3784798764070360387}
-  - {fileID: 2914364168344239786}
-  - {fileID: 4007742261068880254}
-  - {fileID: 3152853339819443356}
-  - {fileID: 8048712949823646778}
-  - {fileID: 5744984661759794414}
-  - {fileID: 359538270711917723}
-  - {fileID: 4489923469142440680}
-  - {fileID: 5141814583235695735}
-  - {fileID: 4444913280426268244}
-  - {fileID: 77885870108292287}
-  - {fileID: 4467448184348811141}
-  - {fileID: 4922621629761191918}
-  - {fileID: 9112568107210798478}
-  - {fileID: 3901770021940625198}
-  - {fileID: 134238158196823165}
-  - {fileID: 2413519890684805380}
-  - {fileID: 5664653315357157541}
-  - {fileID: 4169528110002141991}
-  hoodies:
-  - mesh: {fileID: 4300000, guid: 9c3235ca7740344dabcb2991ad1c9498, type: 2}
-    materials:
-    - {fileID: 2100000, guid: 08bfc1a8db0374920bb8f4fa4eb8a661, type: 2}
-    - {fileID: 2100000, guid: f0517c772ad6b42d39d434d23019aaee, type: 2}
-    - {fileID: 2100000, guid: ecac08adfa4c44fd88c6b542f21c18a9, type: 2}
-    - {fileID: 2100000, guid: 1dbb4d1761ce944618566a99240a1020, type: 2}
-    - {fileID: 2100000, guid: de091f286f7bf418bb4c2165f93c3ef7, type: 2}
-  - mesh: {fileID: 4300000, guid: b8e8f54320b73485397cb64707c440b3, type: 2}
-    materials:
-    - {fileID: 2100000, guid: 7bbe4798e33b94a4db1c9a07add10e89, type: 2}
-  - mesh: {fileID: 4300000, guid: db1bb59b44db94e03a341cdc2de4ad79, type: 2}
-    materials:
-    - {fileID: 2100000, guid: 60044139a885f4339b7187cbb0060e8e, type: 2}
-  - mesh: {fileID: 4300000, guid: 9a0cac6208b2d499b9850fefd69c06ee, type: 2}
-    materials:
-    - {fileID: 2100000, guid: a1d29d24916874f37ae651d505ea2797, type: 2}
+  hoodieMaterials:
+  - {fileID: 2100000, guid: 80b10e17e6d7003a4f75396494b6907d, type: 2}
+  - {fileID: 2100000, guid: d6f61be75da1430f439a41838f060a39, type: 2}
+  - {fileID: 2100000, guid: 7684038e4b7b5be7418c88b9c1b25b1c, type: 2}
   hoodieStyle: 1
 --- !u!4 &8048712949823646778 stripped
 Transform:

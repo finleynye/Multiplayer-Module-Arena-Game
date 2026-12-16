@@ -6,6 +6,7 @@ public class AreaBoundary : MonoBehaviour
     private BoxCollider boxCollider;
 
     [SerializeField] private GameStateManager gameStateManager;
+
     void Awake()
     {
         boxCollider = GetComponent<BoxCollider>();
@@ -21,7 +22,7 @@ public class AreaBoundary : MonoBehaviour
     private void FixedUpdate()
     {
         if (gameStateManager == null) return;
-        
+
         //check the player root so ragdoll exits and missed trigger events dont decide deaths
         foreach (PlayerState player in gameStateManager.players)
         {
@@ -41,12 +42,12 @@ public class AreaBoundary : MonoBehaviour
                     movement.rb.linearVelocity = Vector3.zero;
 
                     SpawnManager spawnManager = FindFirstObjectByType<SpawnManager>();
+
                     if (spawnManager != null)
                         spawnManager.SpawnPlayer(movement);
                 }
                 else if (movement.IsSpawned && movement.IsServer && gameStateManager.GameHasStarted && player.Status == PlayerStatus.Alive)
                     movement.Die();
-                
             }
         }
     }

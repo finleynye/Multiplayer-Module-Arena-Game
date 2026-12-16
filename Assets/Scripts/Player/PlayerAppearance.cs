@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using Unity.Netcode;
 
@@ -8,16 +7,7 @@ public enum HoodieStyle
     None,
     Original,
     Trail,
-    Beacon,
-    Penguin
-}
-
-//serializable class so many hoodie options can be created
-[Serializable]
-public class HoodieOption
-{
-    public Mesh mesh;
-    public Material[] materials;
+    Beacon
 }
 
 public class PlayerAppearance : NetworkBehaviour
@@ -26,20 +16,19 @@ public class PlayerAppearance : NetworkBehaviour
     [SerializeField] private SkinnedMeshRenderer hoodie;
     [SerializeField] private Mesh shirtBody;
     [SerializeField] private Mesh hoodedBody;
-    [SerializeField] private Transform[] hoodieBones;
-    [SerializeField] private HoodieOption[] hoodies;
+    [SerializeField] private Material[] hoodieMaterials;
     [SerializeField] private HoodieStyle hoodieStyle = HoodieStyle.Original;
 
     //everyone reads the appearance but only the server changes it
     private NetworkVariable<HoodieStyle> selectedHoodie = new(HoodieStyle.Original, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
-    private NetworkVariable<Color> hoodieColour = new(new Color(0.11207492f, 0.7857769f, 0.81525064f, 1f), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private NetworkVariable<Color> hoodieTint = new(Color.gray, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private GameStateManager gameStateManager;
     private MaterialPropertyBlock colourProperties;
     private BlortClass bodyBuild;
 
     public HoodieStyle CurrentHoodie => selectedHoodie.Value;
-    public Color CurrentColour => hoodieColour.Value;
+    public Color CurrentTint => hoodieTint.Value;
 
     void Awake()
     {
@@ -59,7 +48,7 @@ public class PlayerAppearance : NetworkBehaviour
             selectedHoodie.Value = hoodieStyle;
 
         selectedHoodie.OnValueChanged += HandleHoodieChanged;
-        hoodieColour.OnValueChanged += HandleColourChanged;
+        hoodieTint.OnValueChanged += HandleColourChanged;
 
         //apply the appearance already received when joining
         HandleHoodieChanged(selectedHoodie.Value, selectedHoodie.Value);
@@ -68,7 +57,7 @@ public class PlayerAppearance : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         selectedHoodie.OnValueChanged -= HandleHoodieChanged;
-        hoodieColour.OnValueChanged -= HandleColourChanged;
+        hoodieTint.OnValueChanged -= HandleColourChanged;
     }
 
     public void SetHoodie(HoodieStyle style)
@@ -92,6 +81,7 @@ public class PlayerAppearance : NetworkBehaviour
         bodyBuild = build;
         ApplyBuild(body);
         ApplyBuild(hoodie);
+        ApplyColour();
     }
 
     private void ApplyBuild(SkinnedMeshRenderer renderer)
@@ -102,10 +92,13 @@ public class PlayerAppearance : NetworkBehaviour
         int heavy = renderer.sharedMesh.GetBlendShapeIndex("Heavy");
         int light = renderer.sharedMesh.GetBlendShapeIndex("Light");
         int dasher = renderer.sharedMesh.GetBlendShapeIndex("Dasher");
+
         if (heavy >= 0)
             renderer.SetBlendShapeWeight(heavy, bodyBuild == BlortClass.Heavy ? 100f : 0f);
+
         if (light >= 0)
             renderer.SetBlendShapeWeight(light, bodyBuild == BlortClass.Light ? 100f : 0f);
+
         if (dasher >= 0)
             renderer.SetBlendShapeWeight(dasher, bodyBuild == BlortClass.Dasher ? 100f : 0f);
     }
@@ -115,7 +108,7 @@ public class PlayerAppearance : NetworkBehaviour
     {
         //the server only accepts valid hoodie choices in the lobby
         if (gameStateManager == null || gameStateManager.CurrentGameState != GameState.Lobby ||
-            style < HoodieStyle.None || style > HoodieStyle.Penguin)
+            style < HoodieStyle.None || style > HoodieStyle.Beacon)
             return;
 
         selectedHoodie.Value = style;
@@ -129,7 +122,10 @@ public class PlayerAppearance : NetworkBehaviour
             float.IsNaN(colour.r) || float.IsNaN(colour.g) || float.IsNaN(colour.b))
             return;
 
-        hoodieColour.Value = new Color(Mathf.Clamp01(colour.r), Mathf.Clamp01(colour.g), Mathf.Clamp01(colour.b), 1f);
+        hoodieTint.Value = new Color(
+            Mathf.Clamp01(colour.r),
+            Mathf.Clamp01(colour.g),
+            Mathf.Clamp01(colour.b), 1f);
     }
 
     private void HandleHoodieChanged(HoodieStyle previousStyle, HoodieStyle nextStyle)
@@ -158,20 +154,13 @@ public class PlayerAppearance : NetworkBehaviour
         }
 
         int index = (int)hoodieStyle - 1;
-        if (hoodies == null || index < 0 || index >= hoodies.Length)
+
+        if (hoodieMaterials == null || index < 0 || index >= hoodieMaterials.Length || hoodieMaterials[index] == null)
             return;
 
-        HoodieOption option = hoodies[index];
-        if (option == null || option.mesh == null)
-            return;
-
-        //all hoodies use the shared rig including the hood and hem bones
+        //all styles use the same mesh and bones on the prefab
         body.sharedMesh = hoodedBody;
-        hoodie.enabled = false;
-        hoodie.sharedMesh = null;
-        hoodie.bones = hoodieBones;
-        hoodie.sharedMesh = option.mesh;
-        hoodie.sharedMaterials = option.materials;
+        hoodie.sharedMaterial = hoodieMaterials[index];
         hoodie.enabled = true;
         ApplyBuild(body);
         ApplyBuild(hoodie);
@@ -186,17 +175,17 @@ public class PlayerAppearance : NetworkBehaviour
         if (colourProperties == null)
             colourProperties = new MaterialPropertyBlock();
 
-        //colour the fabric directly without changing shared assets or body colour
-        Material[] materials = hoodie.sharedMaterials;
-        for (int i = 0; i < materials.Length; i++)
+        //use the same class markings across all hoodie designs
+        Vector4 weights = bodyBuild switch
         {
-            colourProperties.Clear();
-            Color colour = hoodieColour.Value;
-            if (hoodieStyle == HoodieStyle.Original && (i == 1 || i == 3))
-                colour = materials[i].GetColor("_BaseColor");
+            BlortClass.Heavy => new Vector4(1f, 0f, 0f, 0f),
+            BlortClass.Light => new Vector4(0f, 1f, 0f, 0f),
+            BlortClass.Dasher => new Vector4(0f, 0f, 1f, 1f),
+            _ => Vector4.zero
+        };
 
-            colourProperties.SetColor("_BaseColor", colour);
-            hoodie.SetPropertyBlock(colourProperties, i);
-        }
+        colourProperties.SetVector("_Tint", hoodieTint.Value);
+        colourProperties.SetVector("_ClassWeights", weights);
+        hoodie.SetPropertyBlock(colourProperties);
     }
 }

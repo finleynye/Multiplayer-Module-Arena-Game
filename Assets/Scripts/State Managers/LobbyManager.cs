@@ -47,12 +47,14 @@ public class LobbyManager : NetworkBehaviour
     private void AssignPosition(ulong clientId)
     {
         if (playerPositions.ContainsKey(clientId)) return;
+
         if (NetworkManager.ConnectedClients[clientId].PlayerObject == null) return;
 
         //give each connection a free position instead of using its client id
         for (int i = 0; i < startingPositions.Length; i++)
         {
             if (playerPositions.ContainsValue(i)) continue;
+
             playerPositions.Add(clientId, i);
             NetworkObject player = NetworkManager.ConnectedClients[clientId].PlayerObject;
             player.GetComponent<PlayerState>().AssignLobbyPosition(i);
@@ -80,6 +82,7 @@ public class LobbyManager : NetworkBehaviour
 
         //keep the players and shared managers while loading the arena
         SceneEventProgressStatus status = NetworkManager.SceneManager.LoadScene(arenaScene, LoadSceneMode.Additive);
+
         if (status == SceneEventProgressStatus.Started)
             gameStateManager.BeginLoading();
     }
@@ -98,10 +101,12 @@ public class LobbyManager : NetworkBehaviour
     private void HandleArenaReady(bool previousReady, bool nextReady)
     {
         lobbyRoot.SetActive(!nextReady);
+
         if (!nextReady) return;
 
         SceneManager.SetActiveScene(SceneManager.GetSceneByName(arenaScene));
         RoundManager roundManager = FindFirstObjectByType<RoundManager>();
+
         foreach (PlayerState player in gameStateManager.players)
             if (player != null)
                 player.GetComponent<PlayerMovement>().SetRoundManager(roundManager);

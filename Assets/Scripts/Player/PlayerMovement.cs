@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class PlayerMovement : NetworkBehaviour
 {
-
     [Header("Input")]
     public InputManager inputManager;
 
@@ -76,7 +75,7 @@ public class PlayerMovement : NetworkBehaviour
 
             return;
         }
-        
+
         if (taser.IsTased)
         {
             Grounded();
@@ -95,17 +94,16 @@ public class PlayerMovement : NetworkBehaviour
         //dont overwrite horizontal velocity while dashing or being pushed
         if (!hasDashed && !combat.IsKnockedBack)
             rb.linearVelocity = new Vector3(inputManager.moveInput.x * movementSpeed, rb.linearVelocity.y, inputManager.moveInput.y * movementSpeed);
-        
 
-        //if were allowed to jump and were grounded and the currrent y velocity is 0 then we can jump
-        if (!hasDashed && inputManager.jumpReady && inputManager.isGrounded && rb.linearVelocity.y <= 0f)
+        //use the buffered jump once were grounded and no longer moving upwards
+        if (!hasDashed && Time.time < inputManager.jumpBufferEnd && inputManager.isGrounded && rb.linearVelocity.y <= 0f)
         {
+            inputManager.jumpBufferEnd = 0f;
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             playerAnimation.PlayJumpRpc(groundCheck.position);
             nextGroundCheckTime = Time.time + groundCheckDelay;
             inputManager.isGrounded = false;
         }
-        inputManager.jumpReady = false;
 
         //when not grounded apply extra downward force on the character
         if (!inputManager.isGrounded)
@@ -124,7 +122,7 @@ public class PlayerMovement : NetworkBehaviour
         if (inputManager.isGrounded && Mathf.Abs(rb.linearVelocity.y) < 0.1f && !DiveIsActive && !combat.IsKnockedBack)
             rotationLocked = false;
     }
-    
+
     public void RotatePlayer()
     {
         if (rotationLocked)
@@ -134,7 +132,7 @@ public class PlayerMovement : NetworkBehaviour
         }
 
         //current move direction is the x and y input of WASD or GamePad Left Stick
-        Vector3 moveDirection = new Vector3(inputManager.moveInput.x,0f,inputManager.moveInput.y);
+        Vector3 moveDirection = new Vector3(inputManager.moveInput.x, 0f, inputManager.moveInput.y);
 
         if (moveDirection.sqrMagnitude > 0f)
         {
@@ -144,18 +142,19 @@ public class PlayerMovement : NetworkBehaviour
             rb.MoveRotation(nextRotation);
         }
     }
+
     //move our player straight away then tell the server were diving
     private void Dash()
     {
         //don't start a dash while were being pushed
-        if(CanInteract && !hasDashed && inputManager.dashReady && Time.time >= nextDashTime && !combat.IsKnockedBack)
+        if (CanInteract && !hasDashed && inputManager.dashReady && Time.time >= nextDashTime && !combat.IsKnockedBack)
         {
             //calculate the dash trajectory and normalize its
             Vector3 dashDirection = Vector3.ProjectOnPlane(orientation.forward, Vector3.up).normalized;
 
             //add force in the direction that the orientation is facing with a slight upward arc
             rb.AddForce(dashDirection * dashImpulseSpeed + Vector3.up * dashUpImpulse, ForceMode.Impulse);
-            
+
             nextDashTime = Time.time + inputManager.dashCooldownTime;
             hasDashed = true;
             LockRotation();
@@ -165,8 +164,8 @@ public class PlayerMovement : NetworkBehaviour
             //send the dash trigger through netcode so everyone sees it
             playerAnimation.PlayAction("Dash");
         }
+
         inputManager.dashReady = false;
-        
     }
 
     public void LockRotation()
@@ -211,7 +210,7 @@ public class PlayerMovement : NetworkBehaviour
 
         SpawnManager spawnManager = FindFirstObjectByType<SpawnManager>();
 
-        if(spawnManager != null)
+        if (spawnManager != null)
             spawnManager.SpawnPlayer(this);
     }
 
@@ -266,7 +265,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void ClearInputs()
     {
-        inputManager.jumpReady = false;
+        inputManager.jumpBufferEnd = 0f;
         inputManager.dashReady = false;
         inputManager.pushReady = false;
     }

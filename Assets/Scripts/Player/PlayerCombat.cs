@@ -12,6 +12,7 @@ public class PlayerCombat : NetworkBehaviour
     public LayerMask pushLayer;
     private float pushCheckRadius = 1.5f;
     private float nextPushTime;
+
     //the server checks its own cooldown instead of trusting the owner
     private float nextServerPushTime;
 
@@ -20,6 +21,7 @@ public class PlayerCombat : NetworkBehaviour
     private float knockbackEndTime;
     private float knockbackMultiplier = 1f;
     private float diveForce;
+
     //save the accepted dive direction and time for checking hits on the server
     private float serverDiveEndTime;
     private Vector3 serverDiveDirection;
@@ -159,6 +161,7 @@ public class PlayerCombat : NetworkBehaviour
         knockbackEndTime = Time.time + knockbackTime;
         Rigidbody rb = movement.rb;
         Vector3 facing = Vector3.ProjectOnPlane(attackerPosition - rb.position, Vector3.up);
+
         if (facing.sqrMagnitude > 0f)
             rb.rotation = Quaternion.LookRotation(facing);
 

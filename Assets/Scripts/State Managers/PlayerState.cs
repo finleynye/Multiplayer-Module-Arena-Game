@@ -2,12 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using Unity.Netcode;
+
 public enum PlayerStatus
 {
     Lobby,
     Alive,
     Eliminated,
 }
+
 public class PlayerState : NetworkBehaviour
 {
     public UnityEvent isDead = new UnityEvent();
@@ -169,14 +171,14 @@ public class PlayerState : NetworkBehaviour
         switch (state)
         {
             case GameState.Lobby:
-            //lobby
-            break;
+                //lobby
+                break;
 
             case GameState.Reset:
                 //reset round
                 ChangeReady(false);
                 ChangeState(PlayerStatus.Lobby);
-            break;
+                break;
 
             case GameState.GameStarted:
                 //only enter the round from the lobby, preserving elimination on re enable
@@ -185,7 +187,7 @@ public class PlayerState : NetworkBehaviour
                     ChangeReady(false);
                     ChangeState(PlayerStatus.Alive);
                 }
-            break;
+                break;
         }
     }
 }

@@ -8,9 +8,9 @@ public class SpawnManager : MonoBehaviour
 
     public void SpawnPlayer(PlayerMovement movement)
     {
-        if(spawnPoints.Length == 0) return;
+        if (spawnPoints.Length == 0) return;
 
-        int index = (int)(movement.OwnerClientId % (ulong) spawnPoints.Length);
+        int index = (int)(movement.OwnerClientId % (ulong)spawnPoints.Length);
         Transform spawn = spawnPoints[index];
 
         movement.rb.position = spawn.position;

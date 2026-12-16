@@ -12,6 +12,7 @@ public class LobbyConnection : MonoBehaviour
     {
         manager = GetComponent<NetworkManager>();
         UnityTransport transport = GetComponent<UnityTransport>();
+
         //clients use the chosen host address, hosts and servers listen on all interfaces
         string address = NetworkManagerUI.connectionType == ConnectionType.Client ? NetworkManagerUI.hostAddress : "127.0.0.1";
         transport.SetConnectionData(address, transport.ConnectionData.Port, "0.0.0.0");

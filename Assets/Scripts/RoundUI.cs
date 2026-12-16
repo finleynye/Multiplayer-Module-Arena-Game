@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using Unity.Netcode;
+
 public class RoundUI : NetworkBehaviour
 {
     [SerializeField] private RoundManager roundManager;
@@ -31,15 +32,15 @@ public class RoundUI : NetworkBehaviour
             return;
         }
 
-        ((RectTransform)roundPanel.transform).sizeDelta = new Vector2(360, roundManager.BetweenRounds ? 165 : 86);
+        ((RectTransform)roundPanel.transform).sizeDelta = roundManager.BetweenRounds ? new Vector2(310, 146) : new Vector2(126, 72);
         countdownLabel.gameObject.SetActive(roundManager.BetweenRounds);
 
         //show the next round while waiting
         if (roundManager.BetweenRounds)
         {
-
             roundPanel.SetActive(true);
             roundBeginningLabel.text = roundManager.OpeningCountdown ? "ROUND 1" : roundManager.CurrentRound == 4 ? "MATCH COMPLETE" : $"ROUND {roundManager.CurrentRound + 2}";
+
             //show each player the result above the countdown message
             if (!roundManager.OpeningCountdown)
             {
@@ -47,8 +48,7 @@ public class RoundUI : NetworkBehaviour
 
                 if (!roundManager.HasRoundWinner)
                     result = "ROUND DRAW";
-                else if (roundManager.WinnerClientId ==
-                        NetworkManager.Singleton.LocalClientId)
+                else if (roundManager.WinnerClientId == NetworkManager.Singleton.LocalClientId)
                     result = "YOU WIN!";
                 else
                 {
@@ -58,6 +58,7 @@ public class RoundUI : NetworkBehaviour
 
                 roundBeginningLabel.text = result + "\n" + roundBeginningLabel.text;
             }
+
             countdownLabel.text = Mathf.CeilToInt(roundManager.Countdown).ToString();
             return;
         }
@@ -78,11 +79,13 @@ public class RoundUI : NetworkBehaviour
     void LateUpdate()
     {
         if (roundManager == null || gameStateManager == null) return;
+
         bool visible = gameStateManager.GameHasStarted && (roundManager.BetweenRounds || beginningTime > 0f);
 
         for (int i = 0; i < playerLabels.Length; i++)
         {
             PlayerState player = null;
+
             foreach (PlayerState candidate in gameStateManager.players)
                 if (candidate != null && candidate.LobbyPosition == i)
                 {
@@ -92,9 +95,11 @@ public class RoundUI : NetworkBehaviour
 
             RectTransform tag = (RectTransform)playerLabels[i].transform.parent;
             tag.gameObject.SetActive(visible && player != null);
+
             if (!visible || player == null) continue;
 
             Vector3 screenPoint = viewCamera.WorldToScreenPoint(player.NameTagPosition);
+
             if (screenPoint.z <= 0f)
             {
                 tag.gameObject.SetActive(false);
@@ -102,9 +107,15 @@ public class RoundUI : NetworkBehaviour
             }
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)tag.parent, screenPoint, null, out Vector2 position);
-            tag.anchoredPosition = position;
-            playerLabels[i].text = player.IsOwner ? $"YOU (P{i + 1})" : $"PLAYER {i + 1}";
-            playerLabels[i].color = player.IsOwner ? new Color(0.847f, 0.788f, 0.671f) : new Color(0.953f, 0.925f, 0.875f);
+
+            //match the arena's panini projection with distance and crop set to 1
+            float edge = Mathf.Tan(viewCamera.fieldOfView * Mathf.Deg2Rad * 0.5f) * viewCamera.aspect;
+            float offset = (screenPoint.x / viewCamera.pixelWidth * 2f - 1f) * edge;
+            float scale = (1f + Mathf.Sqrt(1f + edge * edge)) / (1f + Mathf.Sqrt(1f + offset * offset));
+
+            tag.anchoredPosition = position * scale + Vector2.up * 20f;
+            playerLabels[i].text = player.IsOwner ? $"YOU  P{i + 1}" : $"PLAYER {i + 1}";
+            playerLabels[i].color = player.IsOwner ? new Color(1f, 0.88f, 0.62f) : new Color(0.953f, 0.925f, 0.875f);
         }
     }
 }

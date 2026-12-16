@@ -6,7 +6,7 @@ public class ActivateRagdoll : MonoBehaviour
     Collider[] ragdollColliders;
     CapsuleCollider col;
     Animator animator;
-   
+
     void Awake()
     {
         col = GetComponentInParent<PlayerMovement>().GetComponent<CapsuleCollider>();
@@ -23,14 +23,16 @@ public class ActivateRagdoll : MonoBehaviour
 
         foreach (var rigidBody in rigidbodies)
             rigidBody.isKinematic = true;
-        
+
         col.enabled = true;
         animator.enabled = true;
     }
+
     public void EnableRagdoll()
     {
         col.enabled = false;
         animator.enabled = false;
+
         foreach (var ragdollCollider in ragdollColliders)
             ragdollCollider.enabled = true;
 
@@ -39,16 +41,16 @@ public class ActivateRagdoll : MonoBehaviour
             rigidBody.isKinematic = false;
         }
     }
+
     public void ApplyImpulse(Vector3 direction, float force)
     {
         foreach (var rb in rigidbodies)
             rb.AddForce(direction * force, ForceMode.Impulse);
-        
     }
+
     public void ActivateTemporary(float duration)
     {
         EnableRagdoll();
         Invoke(nameof(DisableRagdoll), duration);
     }
-
 }

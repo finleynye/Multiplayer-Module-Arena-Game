@@ -32,6 +32,7 @@ public class NetworkManagerUI : MonoBehaviour
     private void OpenLobby(ConnectionType type)
     {
         hostAddress = addressInput.text.Trim();
+
         if (hostAddress.Length == 0)
             hostAddress = "127.0.0.1";
 

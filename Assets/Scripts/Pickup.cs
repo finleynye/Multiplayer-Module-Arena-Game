@@ -6,6 +6,7 @@ public abstract class Pickup : NetworkBehaviour
     [SerializeField] private GameObject model;
     [SerializeField] private Collider pickupTrigger;
     [SerializeField] private ParticleSystem pickupEffect;
+
     //only the server decides when the pickup has been taken
     private NetworkVariable<bool> available = new(true);
 
@@ -22,7 +23,9 @@ public abstract class Pickup : NetworkBehaviour
     private void OnTriggerStay(Collider other)
     {
         if (!IsServer || !available.Value) return;
+
         PlayerTaser player = other.GetComponentInParent<PlayerTaser>();
+
         if (player != null && Collect(player)) available.Value = false;
     }
 
@@ -34,6 +37,7 @@ public abstract class Pickup : NetworkBehaviour
     {
         model.SetActive(current);
         pickupTrigger.enabled = current;
+
         if (previous && !current) pickupEffect.Play(true);
     }
 }

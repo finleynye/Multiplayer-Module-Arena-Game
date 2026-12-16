@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
+
 public enum GameState
 {
     Lobby,
@@ -19,7 +20,7 @@ public class GameStateManager : NetworkBehaviour
     public GameState CurrentGameState => gameState.Value;
 
     //read this from the current state so we dont need a separate bool
-    public bool GameHasStarted =>  CurrentGameState == GameState.GameStarted;
+    public bool GameHasStarted => CurrentGameState == GameState.GameStarted;
 
     //let other scripts respond when the game state changes
     public event Action<GameState> StateChanged;
@@ -142,6 +143,7 @@ public class GameStateManager : NetworkBehaviour
             return;
 
         //Debug.Log("Game Starterd");
+
         //only start the game from the lobby
         if (CurrentGameState == GameState.Lobby || CurrentGameState == GameState.Loading)
         {
@@ -152,6 +154,7 @@ public class GameStateManager : NetworkBehaviour
     public void GameOver()
     {
         //Debug.Log("Game Over");
+
         //only end the game if we're currently playing
         if (CurrentGameState == GameState.GameStarted)
         {
@@ -162,6 +165,7 @@ public class GameStateManager : NetworkBehaviour
     public void ResetGame()
     {
         //Debug.Log("Game Resetting");
+
         //wait for the game to end before resetting
         if (CurrentGameState != GameState.GameOver)
             return;

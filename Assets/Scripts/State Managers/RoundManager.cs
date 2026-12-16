@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Netcode;
+
 enum NumberOfRounds
 {
     One,
@@ -18,6 +19,7 @@ enum RoundPhase
     BetweenRounds,
     Finished
 }
+
 public class RoundManager : NetworkBehaviour
 {
     //only the server chooses the current round
@@ -47,7 +49,7 @@ public class RoundManager : NetworkBehaviour
 
     public bool ControlsLocked => BetweenRounds || phase.Value == RoundPhase.Finished;
 
-    public float Countdown => !IsSpawned || !BetweenRounds ? 0f : Mathf.Max(0f,(float)(countdownEndsAt.Value - NetworkManager.ServerTime.Time));
+    public float Countdown => !IsSpawned || !BetweenRounds ? 0f : Mathf.Max(0f, (float)(countdownEndsAt.Value - NetworkManager.ServerTime.Time));
 
     //list of players within a round
     private readonly List<PlayerState> trackedPlayers = new List<PlayerState>();
@@ -64,6 +66,7 @@ public class RoundManager : NetworkBehaviour
     private void OnEnable()
     {
         if (gameStateManager == null) return;
+
         gameStateManager.StateChanged += HandleGameStateChanged;
         HandleGameStateChanged(gameStateManager.CurrentGameState);
     }
@@ -143,6 +146,7 @@ public class RoundManager : NetworkBehaviour
         countdownEndsAt.Value = NetworkManager.ServerTime.Time + 3d;
         phase.Value = countdownPhase;
     }
+
     void Update()
     {
         SyncPlayerSubscriptions();
@@ -186,7 +190,7 @@ public class RoundManager : NetworkBehaviour
         //stop listening when the manager is disabled
         if (gameStateManager != null)
             gameStateManager.StateChanged -= HandleGameStateChanged;
-            
+
         foreach (PlayerState player in trackedPlayers)
             if (player != null)
                 player.StateChanged -= CountAlivePlayers;
@@ -200,6 +204,7 @@ public class RoundManager : NetworkBehaviour
         for (int i = trackedPlayers.Count - 1; i >= 0; i--)
         {
             PlayerState player = trackedPlayers[i];
+
             if (gameStateManager != null && player != null && gameStateManager.players.Contains(player))
                 continue;
 
@@ -216,6 +221,7 @@ public class RoundManager : NetworkBehaviour
         foreach (PlayerState player in gameStateManager.players)
         {
             if (player == null || trackedPlayers.Contains(player)) continue;
+
             trackedPlayers.Add(player);
             player.StateChanged += CountAlivePlayers;
             CountAlivePlayers();
@@ -235,7 +241,6 @@ public class RoundManager : NetworkBehaviour
         //only the server saves a winner during active play
         if (IsServer && RoundIsActive && RoundWinner == null && status == PlayerStatus.Eliminated && playersInGame >= 2 && alivePlayersLeft == 1)
             RoundWinner = trackedPlayers.Find(player => player != null && player.Status == PlayerStatus.Alive);
-        
     }
 
     private void StartRound()
@@ -247,7 +252,7 @@ public class RoundManager : NetworkBehaviour
         //put eliminated players back in for the next round
         foreach (PlayerState player in trackedPlayers)
             player.StartRound();
-            
+
         RoundWinner = null;
         CountAlivePlayers();
     }

@@ -41,6 +41,7 @@ public class LobbyUI : MonoBehaviour
         else
         {
             int readyCount = 0;
+
             foreach (PlayerState player in gameStateManager.players)
                 if (player != null && player.IsReady)
                     readyCount++;
@@ -57,10 +58,10 @@ public class LobbyUI : MonoBehaviour
             playerState = player.GetComponent<PlayerState>();
             appearance = player.GetComponentInChildren<PlayerAppearance>();
             playerClass = player.GetComponent<PlayerClass>();
-            Color colour = appearance.CurrentColour;
-            red.SetValueWithoutNotify(colour.r);
-            green.SetValueWithoutNotify(colour.g);
-            blue.SetValueWithoutNotify(colour.b);
+            Color tint = appearance.CurrentTint;
+            red.SetValueWithoutNotify(tint.r);
+            green.SetValueWithoutNotify(tint.g);
+            blue.SetValueWithoutNotify(tint.b);
         }
 
         //only open customisation when requested
@@ -70,9 +71,11 @@ public class LobbyUI : MonoBehaviour
         readyButton.gameObject.SetActive(inLobby);
         readyButton.interactable = inLobby && !playerState.IsReady;
         customisationButtonLabel.text = customising ? "CLOSE" : "CUSTOMISE";
+
         if (!inLobby) return;
 
         hoodieLabel.text = appearance.CurrentHoodie.ToString().ToUpper();
+
         if (appearance.CurrentHoodie == HoodieStyle.None)
             hoodieLabel.text = "NO HOODIE";
 
@@ -88,10 +91,13 @@ public class LobbyUI : MonoBehaviour
         foreach (PlayerState player in gameStateManager.players)
         {
             if (player == null) continue;
+
             int position = player.LobbyPosition;
+
             if (position < 0 || position >= positionLabels.Length) continue;
 
             string name = $"PLAYER {position + 1}";
+
             if (player.IsOwner)
                 name = "YOU";
 
@@ -106,13 +112,16 @@ public class LobbyUI : MonoBehaviour
     public void ChangeHoodie(int direction)
     {
         if (appearance == null) return;
-        int nextHoodie = ((int)appearance.CurrentHoodie + direction + 5) % 5;
+
+        const int hoodieCount = (int)HoodieStyle.Beacon + 1;
+        int nextHoodie = ((int)appearance.CurrentHoodie + direction + hoodieCount) % hoodieCount;
         appearance.SetHoodie((HoodieStyle)nextHoodie);
     }
 
     public void ChangeClass(int direction)
     {
         if (playerClass == null) return;
+
         int nextClass = ((int)playerClass.CurrentClass + direction + 4) % 4;
         playerClass.SetClass((BlortClass)nextClass);
     }
@@ -126,6 +135,7 @@ public class LobbyUI : MonoBehaviour
     public void ToggleCustomisation()
     {
         customising = !customising;
+
         if (customising)
             SetReady(false);
     }

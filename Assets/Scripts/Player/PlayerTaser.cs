@@ -12,12 +12,15 @@ public class PlayerTaser : NetworkBehaviour
     [SerializeField] private float range = 7f;
     [SerializeField] private float coneAngle = 65f;
     [SerializeField] private float stunTime = 1.5f;
+
     //only the server changes who has a taser and when the stun ends
     private NetworkVariable<bool> carrying = new(false);
+
     //use server time so everyone finishes the stun together
     private NetworkVariable<double> stunnedUntil = new(0d);
     private PlayerMovement movement;
     private PlayerAnimation playerAnimation;
+
     //local effect end times, separate from the shared stun time
     private float beamUntil;
     private float shockUntil;
@@ -40,19 +43,22 @@ public class PlayerTaser : NetworkBehaviour
     }
 
     public override void OnNetworkDespawn() => carrying.OnValueChanged -= ShowTaser;
+
     private void ShowTaser(bool previous, bool current) => taserModel.SetActive(current);
 
     void LateUpdate()
     {
         //follow the animated muzzle after the animator has moved the hand
         beam.enabled = Time.time < beamUntil;
+
         if (beam.enabled)
         {
             beam.SetPosition(0, muzzle.position);
             fireEffect.transform.SetPositionAndRotation(muzzle.position, muzzle.rotation);
         }
-        
+
         taserModel.SetActive(HasTaser || Time.time < modelUntil);
+
         if (Time.time >= shockUntil && shockEffect.isEmitting) shockEffect.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 
@@ -103,14 +109,15 @@ public class PlayerTaser : NetworkBehaviour
         {
             if (client.PlayerObject == null)
                 continue;
-            
+
             PlayerTaser target = client.PlayerObject.GetComponent<PlayerTaser>();
+
             if (target == null || target == this)
                 continue;
 
             if (!target.movement.CanInteract)
                 continue;
-            
+
             Vector3 direction = target.movement.rb.position - movement.rb.position;
             float distance = direction.magnitude;
             float angle = Vector3.Angle(movement.orientation.forward, direction);
@@ -149,6 +156,7 @@ public class PlayerTaser : NetworkBehaviour
     {
         //keep the spent taser visible until the firing animation finishes
         modelUntil = Time.time + 0.9f;
+
         if (IsOwner) playerAnimation.PlayAction("TaserFire");
         StartCoroutine(ShowShot(end));
     }
@@ -170,6 +178,7 @@ public class PlayerTaser : NetworkBehaviour
     {
         shockEffect.Play(true);
         shockUntil = Time.time + stunTime;
+
         if (IsOwner) playerAnimation.PlayAction("ElectricShock");
     }
 
@@ -180,7 +189,9 @@ public class PlayerTaser : NetworkBehaviour
         shockUntil = 0f;
         beamUntil = 0f;
         modelUntil = 0f;
+
         if (!IsServer) return;
+
         carrying.Value = false;
         stunnedUntil.Value = 0d;
     }

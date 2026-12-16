@@ -84,7 +84,6 @@ public class PlayerClass : NetworkBehaviour
         ClassOption option = classes[(int)nextClass];
         movement.SetClassValues(option);
 
-
         model.localScale = normalScale * option.size;
         model.localPosition = normalPosition * option.size + feetPosition * (1f - option.size);
         appearance.SetBuild(nextClass);

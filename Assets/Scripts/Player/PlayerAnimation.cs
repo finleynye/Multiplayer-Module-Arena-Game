@@ -36,6 +36,7 @@ public class PlayerAnimation : NetworkBehaviour
     public void PlayHitReaction(bool diveHit, float knockbackMultiplier)
     {
         string reaction = "ShoveStanding";
+
         if (!inputManager.isGrounded)
             reaction = "AirborneHit";
         else if (diveHit)
@@ -74,8 +75,10 @@ public class PlayerAnimation : NetworkBehaviour
         anim.SetFloat("verticalSpeed", velocity.y);
         anim.SetFloat("blortClass", (int)playerClass.CurrentClass);
         anim.SetBool("isWinner", roundManager != null && roundManager.HasRoundWinner && roundManager.WinnerClientId == OwnerClientId);
+
         //the animator handles idle actions while players stay on their podiums
         anim.SetBool("inLobby", lobbyManager != null && lobbyManager.ControlsLocked);
+
         //loop the lobby animation once the server confirms we are ready
         anim.SetBool("isReady", playerState.IsReady && playerState.Status == PlayerStatus.Lobby);
     }
