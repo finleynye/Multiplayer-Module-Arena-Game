@@ -3231,6 +3231,7 @@ GameObject:
   - component: {fileID: 1078194634}
   - component: {fileID: 1078194635}
   - component: {fileID: 1078194636}
+  - component: {fileID: 1078194637}
   m_Layer: 0
   m_Name: RoundManager
   m_TagString: Untagged
@@ -6348,6 +6349,70 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 695310883, guid: 60f0849dae1043ab9cc49f8f093b00c3, type: 3}
   m_PrefabInstance: {fileID: 889000001}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1078194637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078194632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4d86deaec81444b8a64e877909d158d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HazardManager
+  roundManager: {fileID: 1078194634}
+  tasers:
+  - {fileID: 889200002}
+  - {fileID: 889200012}
+  - {fileID: 889200022}
+  - {fileID: 889200032}
+  delay: {x: 10, y: 15}
+  pickupTime: 10
+--- !u!114 &889200002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}
+  m_PrefabInstance: {fileID: 889200000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3493eb65ca541bab7a36d8a96fd73a3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaserPickup
+--- !u!114 &889200012 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}
+  m_PrefabInstance: {fileID: 889200010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3493eb65ca541bab7a36d8a96fd73a3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaserPickup
+--- !u!114 &889200022 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}
+  m_PrefabInstance: {fileID: 889200020}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3493eb65ca541bab7a36d8a96fd73a3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaserPickup
+--- !u!114 &889200032 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}
+  m_PrefabInstance: {fileID: 889200030}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3493eb65ca541bab7a36d8a96fd73a3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TaserPickup
 --- !u!1001 &889200000
 PrefabInstance:
   m_ObjectHideFlags: 0
