@@ -1106,6 +1106,7 @@ Transform:
   - {fileID: 598810171}
   - {fileID: 487279920}
   - {fileID: 408781776}
+  - {fileID: 889300001}
   - {fileID: 1808559923}
   - {fileID: 1492908077}
   - {fileID: 889000002}
@@ -3284,6 +3285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundUI
   ShowTopMostFoldoutHeaderGroup: 1
   roundManager: {fileID: 1078194634}
+  hazards: {fileID: 1078194637}
   gameStateManager: {fileID: 0}
   roundPanel: {fileID: 1845872246}
   roundBeginningLabel: {fileID: 520679757}
@@ -6369,6 +6371,11 @@ MonoBehaviour:
   - {fileID: 889200032}
   delay: {x: 10, y: 15}
   pickupTime: 10
+  hammer: {fileID: 889300001}
+  warningTime: 2
+  spinTime: 14
+  startSpeed: 65
+  endSpeed: 135
 --- !u!114 &889200002 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}
@@ -6413,6 +6420,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3493eb65ca541bab7a36d8a96fd73a3, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::TaserPickup
+--- !u!1 &889300000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 889300001}
+  - component: {fileID: 889300002}
+  - component: {fileID: 889300003}
+  m_Layer: 0
+  m_Name: Spinning Hammer
+  m_TagString: Untagged
+  m_IsActive: 0
+--- !u!4 &889300001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889300000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.28, y: 0.65, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 380468130}
+--- !u!33 &889300002
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889300000}
+  m_Mesh: {fileID: -5516245646439331612, guid: 4426998e5618468ab66aac0e48be1e57, type: 3}
+--- !u!23 &889300003
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889300000}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_RenderingLayerMask: 1
+  m_Materials:
+  - {fileID: 2100000, guid: ffade930cb6e4e8ba7213504c9a48d81, type: 2}
+  - {fileID: 2100000, guid: eb9829743c1a45b493bc553513693e57, type: 2}
+  - {fileID: 2100000, guid: 603ce11bbead4389bb1cc532d2d65da6, type: 2}
 --- !u!1001 &889200000
 PrefabInstance:
   m_ObjectHideFlags: 0

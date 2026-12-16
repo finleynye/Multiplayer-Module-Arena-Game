@@ -5,6 +5,7 @@ using Unity.Netcode;
 public class RoundUI : NetworkBehaviour
 {
     [SerializeField] private RoundManager roundManager;
+    [SerializeField] private HazardManager hazards;
     [SerializeField] private GameStateManager gameStateManager;
     [SerializeField] private GameObject roundPanel;
     [SerializeField] private TMP_Text roundBeginningLabel;
@@ -71,8 +72,13 @@ public class RoundUI : NetworkBehaviour
         }
 
         beginningTime -= Time.deltaTime;
-        roundPanel.SetActive(beginningTime > 0);
-        roundBeginningLabel.text = "GO!";
+        bool warning = !string.IsNullOrEmpty(hazards.Warning);
+
+        if (warning)
+            ((RectTransform)roundPanel.transform).sizeDelta = new Vector2(240, 72);
+
+        roundPanel.SetActive(beginningTime > 0 || warning);
+        roundBeginningLabel.text = warning ? hazards.Warning : "GO!";
         countdownLabel.text = "";
     }
 
