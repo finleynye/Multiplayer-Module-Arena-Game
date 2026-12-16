@@ -14,6 +14,11 @@ public class HazardManager : NetworkBehaviour
     [SerializeField] private float spinTime = 14f;
     [SerializeField] private float startSpeed = 65f;
     [SerializeField] private float endSpeed = 135f;
+    [SerializeField] private float armForce = 14f;
+    [SerializeField] private float headForce = 26f;
+    [SerializeField] private LayerMask playerLayer;
+
+    private readonly Collider[] hits = new Collider[16];
 
     //everyone works out the hammer position from the same start time
     private NetworkVariable<double> pickupsAt = new(0d);
@@ -50,7 +55,11 @@ public class HazardManager : NetworkBehaviour
         if (IsServer && (pickupsAt.Value == 0d || now >= pickupsAt.Value + pickupTime + warningTime + spinTime + 1f))
             pickupsAt.Value = now + Random.Range(delay.x, delay.y);
 
-        if (pickupsAt.Value == 0d) return;
+        if (pickupsAt.Value == 0d)
+        {
+            hammer.gameObject.SetActive(false);
+            return;
+        }
 
         float elapsed = (float)(now - pickupsAt.Value);
 
@@ -70,11 +79,42 @@ public class HazardManager : NetworkBehaviour
 
         //raise the hammer before it spins and lower it once it stops
         float height = Mathf.Clamp01(Mathf.Min(spin + warningTime, spinTime + 1f - spin));
+        hammer.SetPositionAndRotation(raisedPosition + Vector3.down * (1f - height) * 2f, HammerRotation(spin));
+    }
+
+    private Quaternion HammerRotation(float spin)
+    {
         float seconds = Mathf.Clamp(spin, 0f, spinTime);
         float speed = Mathf.Lerp(startSpeed, endSpeed, seconds / spinTime);
         float angle = seconds * (startSpeed + speed) * 0.5f;
 
-        hammer.SetPositionAndRotation(raisedPosition + Vector3.down * (1f - height) * 2f, Quaternion.Euler(0f, angle, 0f));
+        return Quaternion.Euler(0f, angle, 0f);
+    }
+
+    void FixedUpdate()
+    {
+        if (!IsSpawned || !IsServer || !roundManager.RoundIsActive || pickupsAt.Value == 0d) return;
+
+        float spin = (float)(NetworkManager.ServerTime.Time - pickupsAt.Value) - pickupTime - warningTime;
+
+        if (spin < 0f || spin >= spinTime) return;
+
+        //check the head first where the two parts meet
+        Quaternion rotation = HammerRotation(spin);
+        CheckHits(rotation, new Vector3(-10.1f, 0.84f, 0f), new Vector3(0.8f, 0.8f, 2f), headForce);
+        CheckHits(rotation, new Vector3(-4.7f, 0.61f, 0f), new Vector3(4.7f, 0.25f, 0.25f), armForce);
+    }
+
+    private void CheckHits(Quaternion rotation, Vector3 centre, Vector3 halfSize, float force)
+    {
+        Vector3 position = raisedPosition + rotation * centre;
+        int count = Physics.OverlapBoxNonAlloc(position, halfSize, hits, rotation, playerLayer, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].TryGetComponent(out PlayerCombat player))
+                player.HitByHammer(rotation * Vector3.forward, force);
+        }
     }
 
     private void SetPickups(bool active)

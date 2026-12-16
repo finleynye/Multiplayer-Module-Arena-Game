@@ -6376,6 +6376,11 @@ MonoBehaviour:
   spinTime: 14
   startSpeed: 65
   endSpeed: 135
+  armForce: 14
+  headForce: 26
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &889200002 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 104, guid: e79510404f0a4913a6b49cf13baf5b95, type: 3}

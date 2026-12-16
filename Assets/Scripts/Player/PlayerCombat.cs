@@ -19,6 +19,7 @@ public class PlayerCombat : NetworkBehaviour
     [Header("Knockback")]
     [SerializeField] private float knockbackTime = 0.3f;
     private float knockbackEndTime;
+    private float nextHammerHit;
     private float knockbackMultiplier = 1f;
     private float diveForce;
 
@@ -142,6 +143,17 @@ public class PlayerCombat : NetworkBehaviour
             target.ApplyKnockbackRpc((serverDiveDirection * diveForce + Vector3.up * pushUpForce) * target.knockbackMultiplier, true, movement.rb.position);
     }
 
+    //dont knock the same player back twice as the hammer passes
+    public void HitByHammer(Vector3 direction, float force)
+    {
+        if (!IsServer || !movement.CanInteract || Time.time < nextHammerHit) return;
+
+        nextHammerHit = Time.time + 1f;
+        Vector3 contact = movement.rb.position - direction * 0.5f;
+        ApplyKnockbackRpc((direction * force + Vector3.up * 6f) * knockbackMultiplier, true, contact);
+        PlayImpactRpc(contact, direction);
+    }
+
     //show the confirmed impact in the same place for everyone
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void PlayImpactRpc(Vector3 position, Vector3 direction)
@@ -185,6 +197,7 @@ public class PlayerCombat : NetworkBehaviour
         serverDiveEndTime = 0f;
         diveHits.Clear();
         serverDiveHits.Clear();
+        nextHammerHit = 0f;
         knockbackEndTime = 0f;
     }
 }
