@@ -78,14 +78,27 @@ public class HazardManager : NetworkBehaviour
         if (!hammer.gameObject.activeSelf) return;
 
         //raise the hammer before it spins and lower it once it stops
-        float height = Mathf.Clamp01(Mathf.Min(spin + warningTime, spinTime + 1f - spin));
+        float height = Mathf.SmoothStep(0f, 1f, Mathf.Min(spin + warningTime, spinTime + 1f - spin));
         hammer.SetPositionAndRotation(raisedPosition + Vector3.down * (1f - height) * 2f, HammerRotation(spin));
     }
 
     private Quaternion HammerRotation(float spin)
     {
         float seconds = Mathf.Clamp(spin, 0f, spinTime);
-        float speed = Mathf.Lerp(startSpeed, endSpeed, seconds / spinTime);
+        float ramp = Mathf.Min(1.5f, spinTime * 0.5f);
+
+        //give the hammer time to get moving and slow down before it drops
+        if (seconds < ramp)
+            seconds = seconds * seconds / (2f * ramp);
+        else if (seconds > spinTime - ramp)
+        {
+            float remaining = spinTime - seconds;
+            seconds = spinTime - ramp - remaining * remaining / (2f * ramp);
+        }
+        else
+            seconds -= ramp * 0.5f;
+
+        float speed = Mathf.Lerp(startSpeed, endSpeed, seconds / (spinTime - ramp));
         float angle = seconds * (startSpeed + speed) * 0.5f;
 
         return Quaternion.Euler(0f, angle, 0f);
