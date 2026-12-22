@@ -24,7 +24,10 @@ public abstract class Pickup : NetworkBehaviour
         ShowPickup(state.Value, state.Value);
     }
 
-    public override void OnNetworkDespawn() => state.OnValueChanged -= ShowPickup;
+    public override void OnNetworkDespawn()
+    {
+        state.OnValueChanged -= ShowPickup;
+    }
 
     //keep checking so a player can collect when they become able to
     private void OnTriggerStay(Collider other)
@@ -36,14 +39,14 @@ public abstract class Pickup : NetworkBehaviour
         if (player != null && Collect(player)) state.Value = PickupState.Collected;
     }
 
-    //each pickup decides whether the player can take its item
     protected abstract bool Collect(PlayerTaser player);
 
     //hide the model on everyone but leave the collection effect able to play
     private void ShowPickup(PickupState previous, PickupState current)
     {
-        model.SetActive(current == PickupState.Available);
-        pickupTrigger.enabled = current == PickupState.Available;
+        bool available = current == PickupState.Available;
+        model.SetActive(available);
+        pickupTrigger.enabled = available;
 
         if (previous == PickupState.Available && current == PickupState.Collected)
             pickupEffect.Play(true);

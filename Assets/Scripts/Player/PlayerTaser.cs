@@ -13,7 +13,6 @@ public class PlayerTaser : NetworkBehaviour
     [SerializeField] private float coneAngle = 65f;
     [SerializeField] private float stunTime = 1.5f;
 
-    //only the server changes who has a taser and when the stun ends
     private NetworkVariable<bool> carrying = new(false);
 
     //use server time so everyone finishes the stun together
@@ -42,9 +41,15 @@ public class PlayerTaser : NetworkBehaviour
         ShowTaser(false, carrying.Value);
     }
 
-    public override void OnNetworkDespawn() => carrying.OnValueChanged -= ShowTaser;
+    public override void OnNetworkDespawn()
+    {
+        carrying.OnValueChanged -= ShowTaser;
+    }
 
-    private void ShowTaser(bool previous, bool current) => taserModel.SetActive(current);
+    private void ShowTaser(bool previous, bool current)
+    {
+        taserModel.SetActive(current);
+    }
 
     void LateUpdate()
     {
@@ -150,7 +155,6 @@ public class PlayerTaser : NetworkBehaviour
         return false;
     }
 
-    //show the shot on every client, the owner syncs the firing animation
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void ShotRpc(Vector3 end)
     {
@@ -172,7 +176,6 @@ public class PlayerTaser : NetworkBehaviour
         beamUntil = Time.time + 0.2f;
     }
 
-    //show the shock on every client, the owner syncs the hit animation
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void ShockRpc()
     {
@@ -182,7 +185,6 @@ public class PlayerTaser : NetworkBehaviour
         if (IsOwner) playerAnimation.PlayAction("ElectricShock");
     }
 
-    //clear local effects and let the server reset the held item and stun
     public void ResetTaser()
     {
         StopAllCoroutines();

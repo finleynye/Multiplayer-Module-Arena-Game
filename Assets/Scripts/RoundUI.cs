@@ -33,31 +33,20 @@ public class RoundUI : NetworkBehaviour
             return;
         }
 
-        ((RectTransform)roundPanel.transform).sizeDelta = roundManager.BetweenRounds ? new Vector2(310, 146) : new Vector2(126, 72);
+        RectTransform panel = (RectTransform)roundPanel.transform;
         countdownLabel.gameObject.SetActive(roundManager.BetweenRounds);
 
-        //show the next round while waiting
         if (roundManager.BetweenRounds)
         {
+            panel.sizeDelta = new Vector2(310, 146);
             roundPanel.SetActive(true);
-            roundBeginningLabel.text = roundManager.OpeningCountdown ? "ROUND 1" : roundManager.CurrentRound == 4 ? "MATCH COMPLETE" : $"ROUND {roundManager.CurrentRound + 2}";
 
-            //show each player the result above the countdown message
-            if (!roundManager.OpeningCountdown)
+            if (roundManager.OpeningCountdown)
+                roundBeginningLabel.text = "ROUND 1";
+            else
             {
-                string result;
-
-                if (!roundManager.HasRoundWinner)
-                    result = "ROUND DRAW";
-                else if (roundManager.WinnerClientId == NetworkManager.Singleton.LocalClientId)
-                    result = "YOU WIN!";
-                else
-                {
-                    PlayerState winner = gameStateManager.players.Find(player => player != null && player.OwnerClientId == roundManager.WinnerClientId);
-                    result = winner != null ? $"PLAYER {winner.LobbyPosition + 1} WINS!" : "ROUND COMPLETE";
-                }
-
-                roundBeginningLabel.text = result + "\n" + roundBeginningLabel.text;
+                string nextRound = roundManager.CurrentRound == 4 ? "MATCH COMPLETE" : $"ROUND {roundManager.CurrentRound + 2}";
+                roundBeginningLabel.text = GetRoundResult() + "\n" + nextRound;
             }
 
             countdownLabel.text = Mathf.CeilToInt(roundManager.Countdown).ToString();
@@ -74,12 +63,25 @@ public class RoundUI : NetworkBehaviour
         beginningTime -= Time.deltaTime;
         bool warning = !string.IsNullOrEmpty(hazards.Warning);
 
-        if (warning)
-            ((RectTransform)roundPanel.transform).sizeDelta = new Vector2(240, 72);
+        panel.sizeDelta = warning ? new Vector2(240, 72) : new Vector2(126, 72);
 
         roundPanel.SetActive(beginningTime > 0 || warning);
         roundBeginningLabel.text = warning ? hazards.Warning : "GO!";
         countdownLabel.text = "";
+    }
+
+    private string GetRoundResult()
+    {
+        if (!roundManager.HasRoundWinner) return "ROUND DRAW";
+        if (roundManager.WinnerClientId == NetworkManager.Singleton.LocalClientId) return "YOU WIN!";
+
+        foreach (PlayerState player in gameStateManager.players)
+        {
+            if (player != null && player.OwnerClientId == roundManager.WinnerClientId)
+                return $"PLAYER {player.LobbyPosition + 1} WINS!";
+        }
+
+        return "ROUND COMPLETE";
     }
 
     void LateUpdate()

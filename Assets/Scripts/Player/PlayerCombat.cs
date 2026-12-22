@@ -98,7 +98,8 @@ public class PlayerCombat : NetworkBehaviour
             if (!pushedPlayers.Add(target))
                 continue;
 
-            target.ApplyKnockbackRpc((pushDirection * pushForce + Vector3.up * pushUpForce) * target.knockbackMultiplier, false, movement.rb.position);
+            Vector3 knockback = pushDirection * pushForce + Vector3.up * pushUpForce;
+            target.ApplyKnockbackRpc(knockback * target.knockbackMultiplier, false, movement.rb.position);
             target.PlayImpactRpc(hit.ClosestPoint(checkPosition), -pushDirection);
         }
     }
@@ -140,7 +141,10 @@ public class PlayerCombat : NetworkBehaviour
         if (Vector3.Distance(movement.rb.position, target.movement.rb.position) > pushCheckRadius * 2f) return;
 
         if (serverDiveHits.Add(target))
-            target.ApplyKnockbackRpc((serverDiveDirection * diveForce + Vector3.up * pushUpForce) * target.knockbackMultiplier, true, movement.rb.position);
+        {
+            Vector3 knockback = serverDiveDirection * diveForce + Vector3.up * pushUpForce;
+            target.ApplyKnockbackRpc(knockback * target.knockbackMultiplier, true, movement.rb.position);
+        }
     }
 
     //dont knock the same player back twice as the hammer passes

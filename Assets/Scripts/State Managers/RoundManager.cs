@@ -49,7 +49,16 @@ public class RoundManager : NetworkBehaviour
 
     public bool ControlsLocked => BetweenRounds || phase.Value == RoundPhase.Finished;
 
-    public float Countdown => !IsSpawned || !BetweenRounds ? 0f : Mathf.Max(0f, (float)(countdownEndsAt.Value - NetworkManager.ServerTime.Time));
+    public float Countdown
+    {
+        get
+        {
+            if (!IsSpawned || !BetweenRounds) return 0f;
+
+            double remaining = countdownEndsAt.Value - NetworkManager.ServerTime.Time;
+            return Mathf.Max(0f, (float)remaining);
+        }
+    }
 
     //list of players within a round
     private readonly List<PlayerState> trackedPlayers = new List<PlayerState>();

@@ -42,7 +42,17 @@ public class PlayerMovement : NetworkBehaviour
     private PlayerState playerState;
 
     //allow lobby interactions or active players before a winner is chosen
-    public bool CanInteract => IsSpawned && !taser.IsTased && playerState.Status != PlayerStatus.Eliminated && roundManager != null && !roundManager.ControlsLocked && (playerState.Status == PlayerStatus.Lobby || (roundManager.RoundIsActive && roundManager.RoundWinner == null));
+    public bool CanInteract
+    {
+        get
+        {
+            if (!IsSpawned || taser.IsTased || playerState.Status == PlayerStatus.Eliminated) return false;
+            if (roundManager == null || roundManager.ControlsLocked) return false;
+
+            return playerState.Status == PlayerStatus.Lobby || (roundManager.RoundIsActive && roundManager.RoundWinner == null);
+        }
+    }
+
 
     public bool DiveIsActive => hasDashed && Time.time < dashEndTime;
     public float DashDuration => dashDuration;
