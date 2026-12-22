@@ -90,6 +90,7 @@ public class HazardManager : NetworkBehaviour
         //give the hammer time to get moving and slow down before it drops
         if (seconds < ramp)
             seconds = seconds * seconds / (2f * ramp);
+            
         else if (seconds > spinTime - ramp)
         {
             float remaining = spinTime - seconds;
